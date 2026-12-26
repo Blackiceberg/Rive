@@ -1,0 +1,145 @@
+<Rive version="1" kind="fragment">
+    <!-- Scène de démonstration : assemble tous les composants en artboards imbriqués.
+         Chaque placement possède sa propre instance de view model (isStateful="true")
+         et surcharge les textes / l'image, pour montrer que les composants sont réutilisables. -->
+    <Artboard isComponent="true" styleId="10:5" defaultStateMachineId="10:7" x="0" y="1000"
+              width="1280" height="1160" name="Demo" id="10:2">
+        <LayoutComponentStyle name="Demo Style" id="10:5"/>
+        <Fill name="Background">
+            <SolidColor colorValue="FF000000" name="Color"/>
+        </Fill>
+
+        <!-- Titre -->
+        <NestedArtboard artboardId="1:2" isStateful="true" x="64" y="40" name="Titre" id="10:20">
+            <ViewModelInstance viewModelId="1:40" exports="true" name="Titre Instance" id="10:50">
+                <ViewModelInstanceString propertyValue="Étude de cas" viewModelPropertyId="1:41"/>
+                <ViewModelInstanceString propertyValue="Moderniser une marque de plein air bien établie" viewModelPropertyId="1:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="1:44"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="1:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Cartes -->
+        <NestedArtboard artboardId="4:2" isStateful="true" x="880" y="40" name="Carte A" id="10:21">
+            <ViewModelInstance viewModelId="4:40" exports="true" name="Carte A Instance" id="10:51">
+                <ViewModelInstanceString propertyValue="Maison Kora" viewModelPropertyId="4:41"/>
+                <ViewModelInstanceString propertyValue="Commerce en ligne" viewModelPropertyId="4:42"/>
+                <ViewModelInstanceAssetImage propertyValue="0:13" viewModelPropertyId="4:46"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="4:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="4:45"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="4:7" name="SM"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="4:2" isStateful="true" x="880" y="460" name="Carte B" id="10:22">
+            <ViewModelInstance viewModelId="4:40" exports="true" name="Carte B Instance" id="10:52">
+                <ViewModelInstanceString propertyValue="Volt Atelier" viewModelPropertyId="4:41"/>
+                <ViewModelInstanceString propertyValue="Site vitrine" viewModelPropertyId="4:42"/>
+                <ViewModelInstanceAssetImage propertyValue="0:13" viewModelPropertyId="4:46"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="4:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="4:45"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="4:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Menu -->
+        <NestedArtboard artboardId="5:2" isStateful="true" x="64" y="220" name="Menu" id="10:23">
+            <ViewModelInstance viewModelId="5:40" exports="true" name="Menu Instance" id="10:53">
+                <ViewModelInstanceString propertyValue="Travaux" viewModelPropertyId="5:41"/>
+                <ViewModelInstanceString propertyValue="Sites vitrines" viewModelPropertyId="5:42"/>
+                <ViewModelInstanceString propertyValue="Applications" viewModelPropertyId="5:43"/>
+                <ViewModelInstanceString propertyValue="Commerce" viewModelPropertyId="5:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:45"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="5:46"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="5:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Champ -->
+        <NestedArtboard artboardId="6:2" isStateful="true" x="64" y="540" name="Champ" id="10:24">
+            <ViewModelInstance viewModelId="6:40" exports="true" name="Champ Instance" id="10:54">
+                <ViewModelInstanceString propertyValue="Adresse e-mail" viewModelPropertyId="6:41"/>
+                <ViewModelInstanceString propertyValue="vous@exemple.fr" viewModelPropertyId="6:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="6:43"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="6:44"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="6:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Liens -->
+        <NestedArtboard artboardId="3:2" isStateful="true" x="64" y="660" name="Lien" id="10:25">
+            <ViewModelInstance viewModelId="3:40" exports="true" name="Lien Instance" id="10:55">
+                <ViewModelInstanceString propertyValue="Voir le projet" viewModelPropertyId="3:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="3:44"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="3:7" name="SM"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="3:2" isStateful="true" x="360" y="660" name="Lien 2" id="10:26">
+            <ViewModelInstance viewModelId="3:40" exports="true" name="Lien 2 Instance" id="10:56">
+                <ViewModelInstanceString propertyValue="Tout voir" viewModelPropertyId="3:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="3:44"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="3:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Boutons -->
+        <NestedArtboard artboardId="2:2" isStateful="true" x="64" y="720" name="Bouton" id="10:27">
+            <ViewModelInstance viewModelId="2:40" exports="true" name="Bouton Instance" id="10:57">
+                <ViewModelInstanceString propertyValue="Contact" viewModelPropertyId="2:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="2:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="2:45"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="2:7" name="SM"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="2:2" isStateful="true" x="320" y="720" name="Bouton 2" id="10:28">
+            <ViewModelInstance viewModelId="2:40" exports="true" name="Bouton 2 Instance" id="10:58">
+                <ViewModelInstanceString propertyValue="Commencer" viewModelPropertyId="2:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="2:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="2:45"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="2:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Bandeau -->
+        <NestedArtboard artboardId="9:2" isStateful="true" x="64" y="800" name="Bandeau" id="10:29">
+            <ViewModelInstance viewModelId="9:40" exports="true" name="Bandeau Instance" id="10:59">
+                <ViewModelInstanceString propertyValue="Lire la vidéo" viewModelPropertyId="9:41"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="9:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Citation -->
+        <NestedArtboard artboardId="7:2" isStateful="true" x="64" y="860" name="Citation" id="10:30">
+            <ViewModelInstance viewModelId="7:40" exports="true" name="Citation Instance" id="10:60">
+                <ViewModelInstanceString propertyValue="« L'équipe a compris nos enjeux commerciaux, mais surtout elle a respecté ce qui rend notre marque reconnaissable. »" viewModelPropertyId="7:41"/>
+                <ViewModelInstanceString propertyValue="Camille Vasseur, directrice générale" viewModelPropertyId="7:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="7:43"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="7:44"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="7:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Panneau cookies -->
+        <NestedArtboard artboardId="8:2" isStateful="true" x="820" y="860" name="Cookies" id="10:31">
+            <ViewModelInstance viewModelId="8:40" exports="true" name="Cookies Instance" id="10:61">
+                <ViewModelInstanceString propertyValue="Cookies" viewModelPropertyId="8:41"/>
+                <ViewModelInstanceString propertyValue="Ce site de démonstration n'en dépose aucun. Les boutons servent uniquement à illustrer le mécanisme." viewModelPropertyId="8:42"/>
+                <ViewModelInstanceString propertyValue="Tout accepter" viewModelPropertyId="8:43"/>
+                <ViewModelInstanceString propertyValue="Nécessaires seulement" viewModelPropertyId="8:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="8:45"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="8:46"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="8:7" name="SM"/>
+        </NestedArtboard>
+
+        <StateMachine name="Demo" id="10:7">
+            <StateMachineLayer name="Layer" id="10:8">
+                <AnyState x="440" y="0"/>
+                <ExitState x="560" y="0"/>
+                <EntryState x="40" y="0"><StateTransition stateToId="10:12"/></EntryState>
+                <AnimationState x="160" y="0" animationId="10:70" id="10:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation fps="60" duration="60" name="Intro" id="10:70"/>
+    </Artboard>
+</Rive>

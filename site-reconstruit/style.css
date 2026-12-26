@@ -306,6 +306,11 @@ body.theme-light .btn:hover, body.theme-light .btn:focus-visible {
 .mobile-menu nav { display: flex; flex-direction: column; gap: 12px; text-align: center; }
 .mobile-menu a { font-family: var(--font-sans); font-size: 3.2rem; line-height: 1; letter-spacing: var(--tracking-tighter); }
 
+@media (max-width: 1023px) {
+  #contactBtn, #themeBtn { display: none; }
+  .site-header__inner { align-items: center; }
+}
+
 @media (min-width: 1024px) {
   .main-nav { display: block; }
   .main-nav ul { display: flex; gap: 24px; }
