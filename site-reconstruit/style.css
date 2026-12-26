@@ -95,7 +95,7 @@ img, svg { display: block; }
 
 .logo {
   font-family: var(--font-sans);
-  font-size: clamp(22px, 4.4vw, 64px);
+  font-size: clamp(20px, 3.6vw, 52px);
   line-height: 0.9;
   font-weight: var(--font-weight-book);
   letter-spacing: var(--tracking-tighter);
@@ -196,6 +196,8 @@ body.theme-light .btn:hover, body.theme-light .btn:focus-visible {
 .btn--icon { aspect-ratio: 1; padding: 8px 10px; }
 .btn--block { display: flex; width: 100%; }
 .btn--outline { border-color: currentColor; }
+.btn--solid { background-color: var(--color-white); border-color: var(--color-white); color: var(--color-black); }
+.btn--solid:hover, .btn--solid:focus-visible { background-color: var(--color-green); border-color: var(--color-green); color: var(--color-black); }
 
 /* Burger */
 .burger {
@@ -366,7 +368,7 @@ body.theme-light .btn:hover, body.theme-light .btn:focus-visible {
 @media (min-width: 1024px) {
   .hero__media { aspect-ratio: 16 / 9; }
 }
-.hero__video {
+.hero__video, .hero__img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
@@ -508,13 +510,14 @@ body.theme-light .btn:hover, body.theme-light .btn:focus-visible {
 }
 html.js .mask-animate:not(.is-shown) { clip-path: inset(100% 0 0 0); }
 html.js .mask-animate { transition: clip-path var(--duration-reveal) var(--ease-power2Out); }
-.mask-animate img {
+.mask-animate img, .mask-animate video {
   display: block;
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform 0.4s var(--ease-power2Out);
 }
+.mask-animate img { transition: transform 0.4s var(--ease-power2Out); }
 .mask-animate:hover img { transform: scale(1.06); }
+.mask-animate--video { aspect-ratio: 16 / 9; }
 @media (max-width: 1023px) {
   .chapter__icon { display: inline-block; }
   .chapter__icon::before, .chapter__icon::after {

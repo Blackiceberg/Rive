@@ -7,12 +7,11 @@ Dossier de travail : `/Users/blackiceberg/Documents/Productions/Rive`
 
 - **Direction artistique extraite** dans `design-system/` : tokens JSON/CSS, `DESIGN.md`, captures bureau et mobile.
 - **12 mécanismes d'interaction** documentés dans `mechanisms/`.
-- **Page reconstruite** : `site-reconstruit/index.html` (HTML/CSS/JS statiques, contenus fictifs, aucun logo/texte/image du site d'origine).
-  - 5 chapitres numérotés 01 à 05 : deux publics, parcours d'usage, sorties limitées, culture et commerce, passage à l'échelle.
-  - Navigation des chapitres (étape 7) : sur bureau, titres empilés et collants en haut à gauche, cliquables (défilement vers le chapitre), texte du chapitre collant en face du visuel ; sur mobile, accordéon avec un seul chapitre ouvert et icône + / −.
-  - 4 indicateurs de résultats, 1 citation, rôle en 3 colonnes (6 lignes chacune), bloc de contact fictif avec bouton « Copié ! », 3 autres projets (codes VT-2049, TF-112, R9-031). « Maison Kora » reste le client de l'étude de cas et ne figure plus dans « Autres projets ».
-  - 1 vidéo d'en-tête (sans bandeau de visuels dessous), 10 visuels dans les chapitres 01 à 05, 3 vignettes de projets. La galerie et sa lightbox ont été supprimées.
-  - 12 photos WebP (< 300 Ko) + 1 vidéo MP4 ; crédits dans `site-reconstruit/CREDITS.md`.
+- **Portfolio reconstruit** : `site-reconstruit/` (HTML/CSS/JS statiques, DA de la REF, contenu réel de Quénédie Moindzé repris de `portfolio-2026/`). Les contenus fictifs « Atelier Nord » des étapes 2 à 7 ont été remplacés à l'étape 8.
+  - `index.html` — page d'accueil : héros façon Diego Gomes (cadre HUD, portrait en silhouette à plat, nom géant en différentiel, timecode, badge « 10 ans d'expériences »), bandeau défilant, travaux (6 projets réels, 3 études de cas détaillées), profil, compétences, méthode (7 étapes), parcours (CV interactif : 10 expériences, filet vert qui se remplit au défilement, formation, engagement, passions), contact réel (e-mail, téléphone, localisation, LinkedIn, GitHub, CV PDF).
+  - `work/les-petits-billets.html` (4 chapitres), `work/wildescape.html` (4 chapitres), `work/vendome-paris.html` (3 chapitres) : études de cas réelles au format REF (mandat, résultats factuels, citation de la designer, chapitres collants cliquables sur bureau / accordéon sur mobile, rôle en 3 colonnes, 5 autres projets).
+  - Aucun chiffre d'impact ni citation client inventés : les résultats sont des faits documentés dans `portfolio-2026/src/data.mjs`.
+  - Médias réels des projets (13 WebP + 6 vidéos) et portrait WebP ; crédits dans `site-reconstruit/CREDITS.md` (les photos Pexels et la vidéo Mixkit ont été retirées).
 - **Bibliothèque Rive** : `rive-library/` — **12 composants** + 1 scène de démonstration, 12 view models, états et animations. Compilation : 0 erreur, 0 avertissement.
 - **Aperçu Rive** relancé dans une fenêtre (`rive . --artboard=Demo`).
 
@@ -72,6 +71,18 @@ HTML/CSS/JS de la référence récupérés dans `design-system/fetch/`. `designl
 - Fiches `mechanisms/06-chapitres-collants-solutions.md` et `08-cartes-et-zoom-image.md` mises à jour ; `CREDITS.md` ramené à 12 photos.
 - Captures de la page refaites : `recon-desktop.png` (1440 × 9498) et `recon-mobile.png` (390 × 5703), sans panneau cookies.
 
+### Étape 8 — Portfolio réel : accueil façon Diego Gomes + études de cas
+- Demande : utiliser les vrais cas d'étude de `portfolio-2026/` (contenu et visuels) dans `site-reconstruit/`, en gardant le ton et la ligne éditoriale de la REF, en français. Choix validés avec l'utilisatrice : Les Petits Billets en cas principal, les 5 autres dans « Autres projets » ; aucun chiffre ni citation inventés ; vrais visuels.
+- Page d'accueil : wording et sections repris de moindze.com/index.html (accroche, lead, CTA « Voir les projets » et « Télécharger le CV UI Designer », titres « Des marques, des interfaces, des histoires. », « De l'idée à la livraison, sans angle mort. », « De la découverte à la recette. », parcours avec formation, engagement, passions, contact « Travaillons ensemble. »).
+  - Héros inspiré de diegogomes.nl et heynesh.com : cadre à marques « + », étiquettes `/ UI DESIGN [DIRECTION ARTISTIQUE] / INTÉGRATION FRONT-END`, portrait découpé teinté en une silhouette à plat par CSS (`filter: brightness(0) invert(0.9) sepia(0.18)`), nom géant en `mix-blend-mode: difference`, badge « 10 ans d'expériences », onglet vertical « Portfolio 2026 », barre HUD (timecode animé en JS, index, coordonnées, statut CDI). Aucune nouvelle retouche de la photo.
+  - « 10 ans d'expériences » remplace « 17 ans de pratique » en haut et dans le parcours ; titre du parcours : « Dix ans d'expériences. ».
+  - Parcours = CV interactif en ligne : filet vert (`#tl-fill`) qui se remplit au défilement (JS), 10 expériences, formation (5 entrées), engagement, passions, lien CV PDF.
+- Études de cas `work/les-petits-billets.html`, `work/wildescape.html`, `work/vendome-paris.html` : héros (vidéo ou image réelle), mandat, résultats factuels (mot-clé + fait), citation tirée des textes réels de Quénédie Moindzé (pas de citation client inventée), chapitres (titres et textes au ton REF, faits repris de `portfolio-2026`), rôle (livrables, outils, rôle), 5 autres projets (Raven, La Relève, HD Rénovation pointent vers les pages réelles de `portfolio-2026/work/`).
+- Chrome commun : en-tête `QUÉNÉDIE MOINDZÉ`, nav 6 entrées (Travaux avec sous-menu, Profil, Compétences, Méthode, Parcours, Contact), menu mobile, bascule de thème, panneau cookies de démonstration, curseur contextuel, toast, bouton copier e-mail ; `script.js` rendu tolérant aux éléments absents et ajoute timecode HUD + filet du parcours + lecture des vidéos de chapitre quand elles sont visibles.
+- Assets : `portrait-cutout.webp` (914 × 1000, 127 Ko, transparence conservée, converti depuis `portfolio-2026/assets/img/portrait-professional-2026-natural-cutout.png`), 13 WebP de projets, 6 vidéos ; 12 photos Pexels + `hero.mp4` supprimées ; `CREDITS.md` réécrit.
+- `test-anchors.mjs` étendu aux 4 pages : ancres, liens locaux (fichier + ancre), feuilles de style, scripts et médias.
+- Captures refaites : `recon-desktop.png` (accueil, 1440 × 6617), `recon-mobile.png` (accueil, 390 × 9895), `recon-case-desktop.png` (Les Petits Billets, 1440 × 6483), `recon-case-mobile.png` (390 × 5663).
+
 ## 3. Résultats des tests
 
 ### Ancres — `node site-reconstruit/test-anchors.mjs`
@@ -111,6 +122,14 @@ OK  #contact   « Contact » (pied de page)
 - Largeur mobile : 390 px, aucun débordement horizontal (`scrollWidth` = 390).
 - Ressources : 16/16 images chargées (aucune cassée après défilement complet), vidéo prête, 0 erreur console.
 
+### Portfolio réel — `node site-reconstruit/test-anchors.mjs` et Brave headless (CDP)
+- `test-anchors.mjs` : 4 pages, 215 liens/ressources vérifiés, 0 KO (ancres, fichiers, ids en double).
+- Accueil, 1440 px : 6 entrées de nav, sections `accueil`, `travaux`, `profil`, `services`, `methode`, `parcours`, `contact` ; portrait 914 × 1000 chargé ; timecode HUD actif (`00:00:03:02`) ; 7 étapes de méthode ; 10 lignes de parcours ; filet du parcours `scaleY(0.281)` au niveau de la section ; clic sur « Compétences » → hash `#services`, section à 48 px, `aria-current="true"` ; aucune image cassée ; 0 erreur console ; pas de débordement horizontal.
+- Accueil, 390 px : pas de débordement (`scrollWidth` 390), badge « 10 ANS D'EXPÉRIENCES », hauteur 9895 px, aucune image cassée, 0 erreur.
+- Les Petits Billets, 1440 px : 4 chapitres, chapitre 01 actif, vidéo d'en-tête prête (1280 px) ; clic sur chapitre 03 → panneau 03 à 172 px, titre 03 actif, barres à 48 / 84 / 135 px ; aucune image cassée ; 0 erreur. Mobile 390 px : accordéon (01 ouvert, clic 02 → 02 ouvert, 3 panneaux masqués), pas de débordement.
+- WildEscape, 1440 px : 4 chapitres, clic 03 OK (panneau à 172 px), 0 erreur ; mobile 390 px : accordéon OK. Vendome Paris, 1440 px : 3 chapitres, vidéo d'en-tête prête (1920 px), clic 03 OK ; mobile 390 px : accordéon OK.
+- Vidéos de chapitre : lecture en boucle muette, chargées et mises en pause selon leur visibilité ; mises en pause en `prefers-reduced-motion`.
+
 ## 4. Commandes utiles
 
 ```bash
@@ -143,7 +162,7 @@ Commits antérieurs : `1b1b448` (étape 1), `eae0a1c` (étape 2), `ddaef17` (ét
 
 - **Page web** : `open site-reconstruit/index.html`.
 - **Crédits médias** : `site-reconstruit/CREDITS.md`.
-- **Captures** : `design-system/references/` — `desktop-1440.png`, `mobile-390.png` (référence), `recon-desktop.png`, `recon-mobile.png` (page finale), `rive-demo.png`, `rive-demo-hover-bouton.png`, `rive-demo-menu-ouvert.png` (anciens composants), `rive-demo-composants.png`, `rive-demo-interactions.png`, `rive-demo-copie.png` (nouveaux composants).
+- **Captures** : `design-system/references/` — `desktop-1440.png`, `mobile-390.png` (référence), `recon-desktop.png`, `recon-mobile.png` (accueil), `recon-case-desktop.png`, `recon-case-mobile.png` (étude Les Petits Billets), `rive-demo.png`, `rive-demo-hover-bouton.png`, `rive-demo-menu-ouvert.png` (anciens composants), `rive-demo-composants.png`, `rive-demo-interactions.png`, `rive-demo-copie.png` (nouveaux composants).
 - **Rive** : source `rive-library/components.rml` + `rive-library/scene.rml` ; polices ouvertes `rive-library/fonts/` (Barlow Condensed, Spectral, SIL OFL). Le `.riv` signé nécessite `rive login` et n'a pas été publié.
 - **Serveur local du premier projet** : `rive . --serve` dans `myproject` (port 9640), lancé au début de la session et toujours actif.
 
@@ -154,4 +173,6 @@ Commits antérieurs : `1b1b448` (étape 1), `eae0a1c` (étape 2), `ddaef17` (ét
 - Les tests de la page ont été faits dans Brave headless (bureau 1440, mobile 390 via émulation) et via CDP ; aucun test sur appareil réel ni publication en ligne.
 - Navigation des chapitres vérifiée en headless à 1440 px et 390 px ; les largeurs intermédiaires autour du seuil de 1024 px n'ont pas été essayées une par une. La pile de titres laisse la bande de 48 px de l'en-tête en haut quand celui-ci se masque au défilement vers le bas.
 - Le panneau cookies se réaffiche à chaque chargement (pas de persistance, volontaire pour la démo).
+- Étape 8 : les vidéos sont les fichiers d'origine du portfolio réel (`neopse-00.mp4` 10,7 Mo, `neopse-01.mp4` 13,2 Mo, `vendome-00.mp4` 9,7 Mo), non recompressés (`ffmpeg` absent) ; les 3 pages d'étude pointent vers `portfolio-2026/work/*.html` pour Raven, La Relève et HD Rénovation (DA différente) car ces études n'ont pas encore de page au format REF.
+- Étape 8 : le thème clair du héros d'accueil et les largeurs intermédiaires autour de 1024 px n'ont pas été vérifiés un par un ; aucun test sur appareil réel.
 - Les composants Rive à états ont été vérifiés par captures headless ; aucun essai dans l'application Rive publiée.

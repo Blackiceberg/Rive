@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atelier Nord — Étude de cas fictive</title>
-  <meta name="description" content="Page de démonstration fictive : système de design et mécanismes recréés à partir d'une direction artistique éditoriale noir et blanc. Médias libres de droits (Pexels, Mixkit).">
+  <title>Quénédie Moindzé — UI Designer · Directeur artistique digital · Paris</title>
+  <meta name="description" content="Quénédie Moindzé, UI Designer et directeur artistique digital à Paris et en Île-de-France. Interfaces, sites et identités : du wireframe à l'intégration front-end. Disponible pour CDI.">
+  <meta name="theme-color" content="#000000">
   <script>
     /* État masqué uniquement si JS est actif ; repli de sécurité à 1,5 s. */
     document.documentElement.classList.add('js');
@@ -15,20 +16,23 @@
   </script>
   <link rel="stylesheet" href="../design-system/tokens.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 </head>
-<body class="theme-dark">
+<body class="theme-dark page-home">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <!-- En-tête -->
   <header class="site-header" id="siteHeader">
     <div class="site-header__inner">
-      <a class="logo" href="#accueil" aria-label="Atelier Nord — accueil">ATELIER NORD</a>
+      <a class="logo" href="#accueil" aria-label="Quénédie Moindzé — accueil">QUÉNÉDIE MOINDZÉ</a>
 
       <nav class="main-nav" aria-label="Navigation principale">
         <ul>
           <li><button type="button" class="nav-link" id="workTrigger" data-spy="travaux" aria-expanded="false" aria-controls="workSubmenu"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Travaux</span><span class="crochet crochet--r" aria-hidden="true">]</span></button></li>
-          <li><a class="nav-link" href="#studio" data-spy="studio"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Studio</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
-          <li><a class="nav-link" href="#methodes" data-spy="methodes"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Méthodes</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
+          <li><a class="nav-link" href="#profil" data-spy="profil"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Profil</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
+          <li><a class="nav-link" href="#services" data-spy="services"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Compétences</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
+          <li><a class="nav-link" href="#methode" data-spy="methode"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Méthode</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
+          <li><a class="nav-link" href="#parcours" data-spy="parcours"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Parcours</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
           <li><a class="nav-link" href="#contact" data-spy="contact"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Contact</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
         </ul>
       </nav>
@@ -57,15 +61,16 @@
         <span class="crochet">]</span> Retour
       </button>
       <nav class="submenu__cats" aria-label="Catégories de travaux">
-        <a href="#travaux" class="submenu__cat" style="--index:0">Site vitrine <span class="submenu__count">04</span></a>
-        <a href="#travaux" class="submenu__cat" style="--index:1">Application mobile <span class="submenu__count">02</span></a>
-        <a href="#travaux" class="submenu__cat" style="--index:2">Commerce en ligne <span class="submenu__count">06</span></a>
-        <a href="#travaux" class="submenu__cat" style="--index:3">Expérience en salle <span class="submenu__count">01</span></a>
+        <a href="#travaux" class="submenu__cat" style="--index:0">UI design <span class="submenu__count">01</span></a>
+        <a href="#travaux" class="submenu__cat" style="--index:1">Identité de marque <span class="submenu__count">02</span></a>
+        <a href="#travaux" class="submenu__cat" style="--index:2">E-commerce <span class="submenu__count">01</span></a>
+        <a href="#travaux" class="submenu__cat" style="--index:3">Identité éditoriale <span class="submenu__count">01</span></a>
+        <a href="#travaux" class="submenu__cat" style="--index:4">Site vitrine <span class="submenu__count">01</span></a>
       </nav>
       <ul class="submenu__works" aria-label="Projets récents">
-        <li><a href="#projets" class="submenu__work"><img class="mini-media" src="assets/37121896.webp" width="1200" height="904" loading="lazy" alt="Randonneurs au-dessus des nuages"><span>Volt Atelier</span></a></li>
-        <li><a href="#projets" class="submenu__work"><img class="mini-media" src="assets/37443512.webp" width="1200" height="800" loading="lazy" alt="Mains d'artisan travaillant le cuir"><span>Terre &amp; Fil</span></a></li>
-        <li><a href="#projets" class="submenu__work"><img class="mini-media" src="assets/11734366.webp" width="1200" height="800" loading="lazy" alt="Randonneurs équipés sur un sentier rocheux"><span>Refuge 9</span></a></li>
+        <li><a href="work/les-petits-billets.html" class="submenu__work"><img class="mini-media" src="assets/neopse-cover.webp" width="1280" height="800" loading="lazy" alt="Interface de la billetterie Les Petits Billets"><span>Les Petits Billets</span></a></li>
+        <li><a href="work/vendome-paris.html" class="submenu__work"><img class="mini-media" src="assets/vendome-cover.webp" width="1280" height="800" loading="lazy" alt="Identité et site Vendome Paris"><span>Vendome Paris</span></a></li>
+        <li><a href="work/wildescape.html" class="submenu__work"><img class="mini-media" src="assets/wildescape-cover.webp" width="1200" height="806" loading="lazy" alt="Site e-commerce WildEscape"><span>WildEscape</span></a></li>
       </ul>
     </div>
   </div>
@@ -73,278 +78,535 @@
   <!-- Menu mobile -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav aria-label="Menu mobile">
-      <a href="#studio">Studio</a>
       <a href="#travaux">Travaux</a>
-      <a href="#methodes">Méthodes</a>
+      <a href="#profil">Profil</a>
+      <a href="#services">Compétences</a>
+      <a href="#methode">Méthode</a>
+      <a href="#parcours">Parcours</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 
   <main id="contenu">
-    <!-- Héros -->
-    <section class="hero" id="accueil" aria-label="Présentation de l'étude de cas">
-      <div class="hero__grid">
-        <h1 class="hero__title t-h1" data-reveal>Moderniser une marque de plein air bien établie</h1>
-      </div>
-      <dl class="hero__meta" data-reveal>
-        <div class="meta-item"><dt class="meta-label">Client</dt><dd class="meta-value">Maison Kora</dd></div>
-        <div class="meta-item"><dt class="meta-label">Secteur</dt><dd class="meta-value">Équipement de montagne</dd></div>
-        <div class="meta-item"><dt class="meta-label">Catégorie</dt><dd class="meta-value">Commerce en ligne</dd></div>
-        <div class="meta-item meta-item--end"><dt class="meta-label">Réf.</dt><dd class="meta-value">AN-2048</dd></div>
-      </dl>
+    <!-- 01 — HÉROS : silhouette à plat + nom en grand, cadre HUD façon Diego Gomes -->
+    <section class="dg-hero" id="accueil" aria-label="Présentation de Quénédie Moindzé">
+      <div class="dg-hero__frame">
+        <span class="dg-mark dg-mark--tl" aria-hidden="true">+</span>
+        <span class="dg-mark dg-mark--tr" aria-hidden="true">+</span>
+        <span class="dg-mark dg-mark--bl" aria-hidden="true">+</span>
+        <span class="dg-mark dg-mark--br" aria-hidden="true">+</span>
 
-      <div class="hero__media">
-        <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata"
-               poster="assets/38295124.webp" width="640" height="360"
-               aria-label="Vidéo : panorama de montagnes dans les Alpes">
-          <source src="assets/hero.mp4" type="video/mp4">
-        </video>
-        <button type="button" class="video-toggle" id="videoToggle" aria-pressed="true">Mettre en pause</button>
-        <span class="marquee" aria-hidden="true">
-          <span class="marquee__track">
-            <span class="marquee__item">Lire la vidéo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 9.5 4.75 17.727V1.273z" fill="currentColor"/></svg></span>
-            <span class="marquee__item">Lire la vidéo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 9.5 4.75 17.727V1.273z" fill="currentColor"/></svg></span>
-            <span class="marquee__item">Lire la vidéo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 9.5 4.75 17.727V1.273z" fill="currentColor"/></svg></span>
-          </span>
-        </span>
+        <div class="dg-hero__tags" aria-hidden="true">
+          <span>/ UI DESIGN</span>
+          <span class="dg-hero__tag-box">[ DIRECTION ARTISTIQUE ]</span>
+          <span>/ INTÉGRATION FRONT-END</span>
+        </div>
+
+        <div class="dg-hero__stage">
+          <div class="dg-hero__silhouette" aria-hidden="true">
+            <img src="assets/portrait-cutout.webp" width="914" height="1000" alt="" fetchpriority="high" decoding="async">
+          </div>
+
+          <div class="dg-hero__badge" aria-hidden="true">
+            <strong>10</strong>
+            <span>ans d'expériences</span>
+          </div>
+          <span class="dg-hero__rail" aria-hidden="true">Portfolio 2026</span>
+
+          <h1 class="dg-hero__name" data-reveal aria-label="Quénédie Moindzé">
+            <span class="dg-hero__im" aria-hidden="true">Je suis</span>
+            <span class="dg-hero__line">QUÉNÉDIE</span>
+            <span class="dg-hero__line">MOINDZÉ<sup class="dg-hero__reg" aria-hidden="true">®</sup></span>
+          </h1>
+
+          <div class="dg-hero__bottom">
+            <div class="dg-hero__intro" data-reveal>
+              <p class="dg-hero__statement">UI Designer · Directeur artistique digital</p>
+              <p class="dg-hero__sentence">Des interfaces lisibles, des identités cohérentes et des produits réalisables — de la direction artistique à l'intégration front-end.</p>
             </div>
+            <div class="dg-hero__actions" data-reveal>
+              <a class="btn btn--solid" href="#travaux">Voir les projets <span aria-hidden="true">↓</span></a>
+              <a class="btn" href="../portfolio-2026/downloads/CV_Quenedie_Moindze_UI.pdf" download>Télécharger le CV UI Designer</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dg-hero__hud" aria-hidden="true">
+          <span class="dg-hero__time" id="hudTime">00:00:00:00</span>
+          <span>01 / 06 — Portfolio · 48.80N 2.42E</span>
+          <span class="dg-hero__status"><span class="dot"></span>Disponible pour CDI</span>
+        </div>
+      </div>
+
+      <div class="home-strip" aria-hidden="true">
+        <div class="home-strip__track">
+          <div class="home-strip__group">
+            <span class="home-strip__item">UI/UX Design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Direction artistique</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Web design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Intégration front-end</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Design system</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Atomic design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Motion design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Print &amp; événementiel</span><span class="home-strip__sep">✦</span>
+          </div>
+          <div class="home-strip__group">
+            <span class="home-strip__item">UI/UX Design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Direction artistique</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Web design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Intégration front-end</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Design system</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Atomic design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Motion design</span><span class="home-strip__sep">✦</span>
+            <span class="home-strip__item">Print &amp; événementiel</span><span class="home-strip__sep">✦</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Intro / Studio -->
-    <section class="intro" id="studio" aria-label="Studio et résultats">
-      <div class="intro__col" data-reveal>
-        <h2 class="t-h5 intro__label">Mandat</h2>
-        <div class="intro__texts">
-          <p class="t-body-1">Une marque d'équipement née dans un garage de quartier devait passer d'une communauté fidèle à une présence internationale. La plateforme historique ne tenait plus la charge des ventes et ne reflétait plus l'identité de la maison.</p>
-          <p class="t-body-1">Nous avons conçu une nouvelle vitrine numérique fondée sur un équilibre : une esthétique sobre, presque documentaire, et un parcours d'achat inspiré des applications. Le récit de marque et la performance commerciale avancent désormais ensemble.</p>
-        </div>
-        <a class="link-arrow" href="#travaux">
-          <span class="crochet">[</span>
-          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span class="crochet">]</span>
-          <span class="link-arrow__label">Voir les travaux</span>
+    <!-- 02 — TRAVAUX -->
+    <section class="home-section home-work" id="travaux" aria-label="Travaux sélectionnés">
+      <header class="home-head" data-reveal>
+        <div class="home-head__meta"><span class="mono-label">(02) — Travaux sélectionnés</span></div>
+        <h2 class="t-h2 home-head__title">Des marques, des interfaces, des histoires.</h2>
+        <p class="t-body-2 home-head__note">06 projets · 03 études de cas détaillées</p>
+      </header>
+      <p class="t-body-1 home-work__intro" data-reveal>Six études de cas qui montrent ma capacité à piloter un projet de la stratégie visuelle à la livraison : produit, e-commerce, identité, site vitrine. Chaque projet s'ouvre sur son étude de cas.</p>
+
+      <div class="home-projects">
+        <a class="home-project" href="work/les-petits-billets.html" data-reveal>
+          <figure class="home-project__media"><img src="assets/neopse-cover.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Interface de la billetterie Les Petits Billets sur un ordinateur"></figure>
+          <div class="home-project__info">
+            <span class="home-project__num">01</span>
+            <h3 class="t-h3">Les Petits Billets</h3>
+            <span class="home-project__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg></span>
+            <span class="text-btn home-project__cat">UI design · Billetterie</span>
+            <span class="text-btn home-project__year">2019 — 2020</span>
+          </div>
+        </a>
+        <a class="home-project" href="work/vendome-paris.html" data-reveal>
+          <figure class="home-project__media"><img src="assets/vendome-cover.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Identité, packaging et site Vendome Paris"></figure>
+          <div class="home-project__info">
+            <span class="home-project__num">02</span>
+            <h3 class="t-h3">Vendome Paris</h3>
+            <span class="home-project__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg></span>
+            <span class="text-btn home-project__cat">Identité de marque · E-commerce</span>
+            <span class="text-btn home-project__year">2016 — 2017</span>
+          </div>
+        </a>
+        <a class="home-project" href="work/wildescape.html" data-reveal>
+          <figure class="home-project__media"><img src="assets/wildescape-cover.webp" width="1200" height="806" loading="lazy" decoding="async" alt="Site e-commerce WildEscape affiché sur un ordinateur"></figure>
+          <div class="home-project__info">
+            <span class="home-project__num">03</span>
+            <h3 class="t-h3">WildEscape</h3>
+            <span class="home-project__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg></span>
+            <span class="text-btn home-project__cat">E-commerce · Identité de marque</span>
+            <span class="text-btn home-project__year">2017</span>
+          </div>
         </a>
       </div>
-      <div class="intro__col" data-reveal>
-        <h2 class="t-h5 intro__label">Résultats</h2>
-        <ul class="results">
-          <li><span class="t-h4">+42 %</span><span class="text-btn">de commandes mobiles</span></li>
-          <li><span class="t-h4">1,3 s</span><span class="text-btn">de chargement médian</span></li>
-          <li><span class="t-h4">-28 %</span><span class="text-btn">de coût par commande</span></li>
-          <li><span class="t-h4">×2,4</span><span class="text-btn">de trafic organique</span></li>
+
+      <div class="home-more">
+        <h3 class="mono-label home-more__title">Autres projets</h3>
+        <div class="home-more__grid">
+          <a class="home-project" href="../portfolio-2026/work/raven.html" data-reveal>
+            <figure class="home-project__media"><img src="assets/raven-cover.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Identité visuelle Raven sur tablette"></figure>
+            <div class="home-project__info">
+              <span class="home-project__num">04</span>
+              <h3 class="t-h3">Raven</h3>
+              <span class="home-project__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg></span>
+              <span class="text-btn home-project__cat">Identité de marque · Expérience client</span>
+              <span class="text-btn home-project__year">—</span>
+            </div>
+          </a>
+          <a class="home-project" href="../portfolio-2026/work/la-releve.html" data-reveal>
+            <figure class="home-project__media"><img src="assets/releve-cover.webp" width="1600" height="609" loading="lazy" decoding="async" alt="Aperçu du projet La Relève"></figure>
+            <div class="home-project__info">
+              <span class="home-project__num">05</span>
+              <h3 class="t-h3">La Relève</h3>
+              <span class="home-project__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg></span>
+              <span class="text-btn home-project__cat">Identité éditoriale · Média</span>
+              <span class="text-btn home-project__year">2021 — 2023</span>
+            </div>
+          </a>
+          <a class="home-project" href="../portfolio-2026/work/hd-renovation.html" data-reveal>
+            <figure class="home-project__media"><img src="assets/hdr-cover.webp" width="1600" height="1070" loading="lazy" decoding="async" alt="Aperçu du site HD Rénovation"></figure>
+            <div class="home-project__info">
+              <span class="home-project__num">06</span>
+              <h3 class="t-h3">HD Rénovation</h3>
+              <span class="home-project__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5 11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg></span>
+              <span class="text-btn home-project__cat">Site vitrine · Webdesign</span>
+              <span class="text-btn home-project__year">2015</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — PROFIL -->
+    <section class="home-section home-profile" id="profil" aria-label="Profil">
+      <div class="home-head" data-reveal>
+        <div class="home-head__meta"><span class="mono-label">(03) — Profil</span></div>
+        <h2 class="t-h2 home-head__title">Créatif et technicien, jamais l'un sans l'autre.</h2>
+      </div>
+      <div class="home-profile__copy" data-reveal>
+        <p class="t-body-1">UI Designer et directeur artistique digital, j'accompagne les projets de la stratégie visuelle jusqu'à l'intégration. Recherche utilisateur, architecture de l'information, prototypage, design system, direction artistique, web design, intégration HTML/CSS/JavaScript et supports événementiels : je maîtrise l'ensemble de la chaîne de conception.</p>
+        <p class="t-body-1">Je travaille avec rigueur, en privilégiant la lisibilité, la cohérence systémique et l'impact visuel. Mon objectif : concevoir des produits utiles et durables, dans une collaboration étroite avec les équipes produit, tech et marketing.</p>
+        <ul class="home-profile__traits" aria-label="Traits">
+          <li>Créatif</li><li>Fiable</li><li>Stratège</li><li>Bâtisseur</li><li>Efficace</li>
+        </ul>
+      </div>
+      <div class="home-profile__side" data-reveal>
+        <ul class="home-stats">
+          <li><span class="t-h2">10</span><span class="text-btn">ans d'expériences</span></li>
+          <li><span class="t-h2">Front</span><span class="text-btn">HTML · CSS · JavaScript</span></li>
+          <li><span class="t-h2">BAC+3</span><span class="text-btn">directeur artistique multimédia</span></li>
+        </ul>
+        <ul class="home-tools" aria-label="Outils">
+          <li>Penpot</li><li>Adobe XD</li><li>Figma — notions</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>After Effects</li><li>HTML5</li><li>CSS3 / Sass</li><li>JavaScript</li><li>WordPress</li><li>WooCommerce</li><li>Drupal</li><li>CMS Symfony</li><li>Git</li>
         </ul>
       </div>
     </section>
 
-    <!-- Citation -->
-    <section class="quote-section" id="citation" aria-label="Citation du client" data-reveal>
-      <blockquote class="t-quote quote-section__text">« L'équipe a compris nos enjeux commerciaux, mais surtout elle a respecté ce qui rend notre marque reconnaissable. Le résultat est fidèle à qui nous sommes. »</blockquote>
-      <div class="quote-section__source">
-        <span class="square" aria-hidden="true"></span>
-        <p class="t-h5">Camille Vasseur, directrice générale</p>
-      </div>
-    </section>
-
-    <!-- Travaux / chapitres : titres empilés et cliquables (bureau), accordéon (mobile) -->
-    <section class="solutions" id="travaux" aria-label="Travaux — cinq chapitres">
-      <article class="chapter" id="chapitre-01" data-chapter style="--i: 0">
-        <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5">
-            <button type="button" class="chapter__btn" id="chapter-btn-01" data-chapter-btn aria-controls="chapter-panel-01" aria-expanded="true">
-              <span class="chapter__num">01</span>
-              <span class="chapter__title">Servir deux publics à la fois</span>
-              <span class="chapter__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-        </div>
-        <div class="chapter__content" id="chapter-panel-01" role="region" aria-labelledby="chapter-btn-01">
-          <div class="chapter__text">
-            <p class="t-body-1">La plateforme devait parler aux habitués — attachés à l'authenticité — et à un public plus large, guidé par des achats directs. Le récit documentaire occupe la page d'accueil, tandis que le catalogue reste accessible en deux clics.</p>
-            <p class="t-body-1">Un système de modules réutilisables permet à l'équipe interne d'ajouter reportages, sorties de produit et éditoriaux sans développeur.</p>
-          </div>
-          <div class="chapter__media">
-            <div class="mask-animate"><img src="assets/29070685.webp" width="900" height="1200" loading="lazy" alt="Deux randonneurs avec sacs à dos sur un sentier de montagne brumeux"></div>
-            <div class="mask-animate"><img src="assets/4452606.webp" width="800" height="1200" loading="lazy" alt="Artisan du cuir travaillant à son établi dans un atelier ensoleillé"></div>
-            <div class="mask-animate"><img src="assets/37443512.webp" width="1200" height="800" loading="lazy" alt="Mains d'artisan travaillant le cuir avec des outils sur un établi"></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="chapter" id="chapitre-02" data-chapter style="--i: 1">
-        <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5">
-            <button type="button" class="chapter__btn" id="chapter-btn-02" data-chapter-btn aria-controls="chapter-panel-02" aria-expanded="true">
-              <span class="chapter__num">02</span>
-              <span class="chapter__title">Un parcours pensé pour l'usage</span>
-              <span class="chapter__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-        </div>
-        <div class="chapter__content" id="chapter-panel-02" role="region" aria-labelledby="chapter-btn-02">
-          <div class="chapter__text">
-            <p class="t-body-1">Chaque parcours a été raccourci : trois étapes pour commander, une fiche produit lisible d'un seul écran, des filtres clairs sur mobile comme sur ordinateur.</p>
-            <p class="t-body-1">Les tests d'utilisabilité ont guidé les choix d'interface. La navigation reste sobre et prévisible, sans carrousel automatique ni fenêtre surgissante.</p>
-          </div>
-          <div class="chapter__media">
-            <div class="mask-animate"><img src="assets/27776930.webp" width="800" height="1200" loading="lazy" alt="Randonneur sur un sentier sinueux de montagne"></div>
-            <div class="mask-animate"><img src="assets/38920408.webp" width="800" height="1200" loading="lazy" alt="Randonneur sur un sentier alpin entouré de montagnes"></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="chapter" id="chapitre-03" data-chapter style="--i: 2">
-        <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5">
-            <button type="button" class="chapter__btn" id="chapter-btn-03" data-chapter-btn aria-controls="chapter-panel-03" aria-expanded="true">
-              <span class="chapter__num">03</span>
-              <span class="chapter__title">Repenser le rythme des sorties</span>
-              <span class="chapter__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-        </div>
-        <div class="chapter__content" id="chapter-panel-03" role="region" aria-labelledby="chapter-btn-03">
-          <div class="chapter__text">
-            <p class="t-body-1">Chaque série limitée a un compteur et un accès anticipé pour les membres. Les annonces se préparent comme des éditos : visuels grands formats, texte court, date unique.</p>
-            <p class="t-body-1">Les files d'attente sont visuelles et calmes : la page reste lisible même quand la demande est forte.</p>
-          </div>
-          <div class="chapter__media">
-            <div class="mask-animate"><img src="assets/29520737.webp" width="900" height="1200" loading="lazy" alt="Deux randonneurs sur un sentier rocheux face aux sommets enneigés"></div>
-            <div class="mask-animate"><img src="assets/41104038.webp" width="1200" height="800" loading="lazy" alt="Artisan découpant le cuir dans un atelier rustique"></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="chapter" id="chapitre-04" data-chapter style="--i: 3">
-        <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5">
-            <button type="button" class="chapter__btn" id="chapter-btn-04" data-chapter-btn aria-controls="chapter-panel-04" aria-expanded="true">
-              <span class="chapter__num">04</span>
-              <span class="chapter__title">Des espaces dédiés à la culture et au commerce</span>
-              <span class="chapter__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-        </div>
-        <div class="chapter__content" id="chapter-panel-04" role="region" aria-labelledby="chapter-btn-04">
-          <div class="chapter__text">
-            <p class="t-body-1">Le journal de la marque, les rendez-vous en boutique et le catalogue vivent côte à côte sans jamais se mélanger. Chaque espace a son propre rythme typographique.</p>
-            <p class="t-body-1">Les fiches produit sont sobres : une photo, une matière, une coupe, un prix. Rien d'autre.</p>
-          </div>
-          <div class="chapter__media">
-            <div class="mask-animate"><img src="assets/11734366.webp" width="1200" height="800" loading="lazy" alt="Groupe de randonneurs équipés sur un sentier rocheux de montagne"></div>
-            <div class="mask-animate"><img src="assets/33135788.webp" width="900" height="1200" loading="lazy" alt="Artisan souriant au travail dans un atelier chaleureux"></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="chapter" id="chapitre-05" data-chapter style="--i: 4">
-        <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5">
-            <button type="button" class="chapter__btn" id="chapter-btn-05" data-chapter-btn aria-controls="chapter-panel-05" aria-expanded="true">
-              <span class="chapter__num">05</span>
-              <span class="chapter__title">Grandir sans perdre son identité</span>
-              <span class="chapter__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-        </div>
-        <div class="chapter__content" id="chapter-panel-05" role="region" aria-labelledby="chapter-btn-05">
-          <div class="chapter__text">
-            <p class="t-body-1">Le site a été conçu pour accueillir de nouveaux pays, de nouvelles langues et davantage de produits sans refonte. Les composants et les tokens sont documentés pour les équipes internes.</p>
-            <p class="t-body-1">La performance et l'accessibilité servent de garde-fous à chaque évolution : chaque ajout est mesuré avant sa mise en ligne.</p>
-          </div>
-          <div class="chapter__media">
-            <div class="mask-animate"><img src="assets/33856126.webp" width="675" height="1200" loading="lazy" alt="Randonneurs équipés marchant vers le mont Kazbek"></div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- Méthodes / services -->
-    <section class="services" id="methodes" aria-label="Méthodes et rôle sur le projet">
-      <h2 class="t-h2 services__title" data-reveal>Notre rôle sur le projet</h2>
-      <div class="services__list">
-        <div class="service" data-reveal>
-          <h3 class="t-h5">Stratégie</h3>
-          <ul>
-            <li class="text-btn">Positionnement de marque</li>
-            <li class="text-btn">Architecture de l'information</li>
-            <li class="text-btn">Stratégie de contenu</li>
-            <li class="text-btn">Recherche utilisateur</li>
-            <li class="text-btn">Mesure et optimisation</li>
-            <li class="text-btn">Feuille de route éditoriale</li>
-          </ul>
-        </div>
-        <div class="service" data-reveal>
-          <h3 class="t-h5">Technologie</h3>
-          <ul>
-            <li class="text-btn">Développement front et back</li>
-            <li class="text-btn">Tests automatisés et manuels</li>
-            <li class="text-btn">Performance et accessibilité</li>
-            <li class="text-btn">Intégration des paiements</li>
-            <li class="text-btn">Hébergement et supervision</li>
-            <li class="text-btn">Migration des contenus</li>
-          </ul>
-        </div>
-        <div class="service" data-reveal>
-          <h3 class="t-h5">Design</h3>
-          <ul>
-            <li class="text-btn">Direction artistique</li>
-            <li class="text-btn">Design d'interface</li>
-            <li class="text-btn">Design system</li>
-            <li class="text-btn">Prototypage animé</li>
-            <li class="text-btn">Typographie et iconographie</li>
-            <li class="text-btn">Accessibilité visuelle</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Autres projets -->
-    <section class="related" id="projets" aria-label="Autres projets">
-      <header class="related__head" data-reveal>
-        <h2 class="t-h2">Autres projets</h2>
-        <a class="nav-link" href="#travaux"><span class="crochet" aria-hidden="true">[</span><span class="nav-link__label">Tout voir</span><span class="crochet" aria-hidden="true">]</span></a>
+    <!-- 04 — COMPÉTENCES -->
+    <section class="home-section home-services-section" id="services" aria-label="Compétences">
+      <header class="home-head" data-reveal>
+        <div class="home-head__meta"><span class="mono-label">(04) — Compétences</span></div>
+        <h2 class="t-h2 home-head__title">De l'idée à la livraison, sans angle mort.</h2>
+        <p class="t-body-2 home-head__note">04 expertises</p>
       </header>
-      <div class="related__grid">
-        <article class="card" data-reveal>
-          <div class="card__media"><img src="assets/37121896.webp" width="1200" height="904" loading="lazy" alt="Randonneurs au-dessus des nuages sur un sentier de montagne"></div>
-          <div class="card__info"><span class="t-h4">Volt Atelier</span><span class="text-btn">Site vitrine</span><span class="card__code text-btn">VT-2049</span></div>
+      <p class="t-body-1 home-work__intro" data-reveal>Design et technique avancent ensemble : chaque livrable est pensé pour être beau, lisible, accessible et directement intégrable par les équipes.</p>
+      <div class="home-services">
+        <article class="home-service" data-reveal>
+          <span class="home-service__num">01</span>
+          <div>
+            <h3 class="t-h3">UI/UX Design</h3>
+            <p class="t-body-2">Wireframes, parcours utilisateur, prototypage, design system et tests utilisateurs : des interfaces claires, cohérentes et directement intégrables.</p>
+            <p class="text-btn home-service__tags">Penpot · Adobe XD · Figma — notions · Prototypage · Composants</p>
+          </div>
         </article>
-        <article class="card" data-reveal>
-          <div class="card__media"><img src="assets/37443512.webp" width="1200" height="800" loading="lazy" alt="Mains d'artisan travaillant le cuir avec des outils sur un établi"></div>
-          <div class="card__info"><span class="t-h4">Terre &amp; Fil</span><span class="text-btn">Commerce en ligne</span><span class="card__code text-btn">TF-112</span></div>
+        <article class="home-service" data-reveal>
+          <span class="home-service__num">02</span>
+          <div>
+            <h3 class="t-h3">Direction artistique</h3>
+            <p class="t-body-2">Identités visuelles, chartes graphiques, déclinaisons print et digitales, packaging : un univers fort et cohérent sur tous les supports.</p>
+            <p class="text-btn home-service__tags">Identité · Charte graphique · Packaging · Print</p>
+          </div>
         </article>
-        <article class="card" data-reveal>
-          <div class="card__media"><img src="assets/11734366.webp" width="1200" height="800" loading="lazy" alt="Groupe de randonneurs équipés sur un sentier rocheux de montagne"></div>
-          <div class="card__info"><span class="t-h4">Refuge 9</span><span class="text-btn">Expérience en salle</span><span class="card__code text-btn">R9-031</span></div>
+        <article class="home-service" data-reveal>
+          <span class="home-service__num">03</span>
+          <div>
+            <h3 class="t-h3">Web &amp; intégration</h3>
+            <p class="t-body-2">Sites vitrines, e-commerce et outils métiers : HTML5, CSS3 / Sass, JavaScript, WordPress / WooCommerce, CMS Symfony. Responsive et sémantique W3C.</p>
+            <p class="text-btn home-service__tags">HTML5 · CSS3 / Sass · JavaScript · WordPress · Symfony</p>
+          </div>
         </article>
+        <article class="home-service" data-reveal>
+          <span class="home-service__num">04</span>
+          <div>
+            <h3 class="t-h3">Motion &amp; événementiel</h3>
+            <p class="t-body-2">Motion design, campagnes réseaux sociaux, signalétique et supports événementiels : affiches, flyers, totems, banderoles.</p>
+            <p class="text-btn home-service__tags">After Effects · Motion design · Réseaux sociaux · Signalétique</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 — MÉTHODE -->
+    <section class="home-section home-method" id="methode" aria-label="Méthode">
+      <header class="home-head" data-reveal>
+        <div class="home-head__meta"><span class="mono-label">(05) — Méthode</span></div>
+        <h2 class="t-h2 home-head__title">De la découverte à la recette.</h2>
+        <p class="t-body-2 home-head__note">07 étapes</p>
+      </header>
+      <p class="t-body-1 home-work__intro" data-reveal>Une méthode de conception UI claire, du cadrage initial jusqu'à la mise en ligne : chaque étape produit un livrable concret et vérifiable.</p>
+      <ol class="home-method__steps">
+        <li class="home-method__step" data-reveal>
+          <span class="home-method__num">01</span>
+          <div class="home-method__body">
+            <h3 class="t-h4">Découverte</h3>
+            <p class="t-body-2">Brief, entretien avec les parties prenantes, recherche utilisateur et cadrage des objectifs. Je reformule le besoin en contraintes claires.</p>
+          </div>
+        </li>
+        <li class="home-method__step" data-reveal>
+          <span class="home-method__num">02</span>
+          <div class="home-method__body">
+            <h3 class="t-h4">Architecture</h3>
+            <p class="t-body-2">Arborescence, parcours utilisateur et priorisation des contenus : chaque écran a une raison d'être et un objectif mesurable.</p>
+          </div>
+        </li>
+        <li class="home-method__step" data-reveal>
+          <span class="home-method__num">03</span>
+          <div class="home-method__body">
+            <h3 class="t-h4">Wireframes</h3>
+            <p class="t-body-2">Zoning, hiérarchie et validation rapide des parcours sur Penpot, avant tout travail de finition visuelle.</p>
+          </div>
+        </li>
+        <li class="home-method__step" data-reveal>
+          <span class="home-method__num">04</span>
+          <div class="home-method__body">
+            <h3 class="t-h4">UI &amp; design system</h3>
+            <p class="t-body-2">Direction artistique, composants, atomic design, états interactifs et accessibilité : une interface cohérente et réutilisable.</p>
+          </div>
+        </li>
+        <li class="home-method__step" data-reveal>
+          <span class="home-method__num">05</span>
+          <div class="home-method__body">
+            <h3 class="t-h4">Prototypage &amp; tests</h3>
+            <p class="t-body-2">Maquettes interactives, tests utilisateurs et ajustements : les décisions se prennent sur des retours réels.</p>
+          </div>
+        </li>
+        <li class="home-method__step" data-reveal>
+          <span class="home-method__num">06</span>
+          <div class="home-method__body">
+            <h3 class="t-h4">Collaboration dev</h3>
+            <p class="t-body-2">Spécifications, tokens et découpage des composants transmis aux développeurs. Je reste disponible pour les questions d'intégration.</p>
+          </div>
+        </li>
+        <li class="home-method__step" data-reveal>
+          <span class="home-method__num">07</span>
+          <div class="home-method__body">
+            <h3 class="t-h4">Recette &amp; livraison</h3>
+            <p class="t-body-2">Vérification responsive, recettage, ajustements et suivi après mise en ligne. L'intégration HTML/CSS/JavaScript fait partie du livrable.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 06 — PARCOURS : CV interactif en ligne -->
+    <section class="home-section home-parcours" id="parcours" aria-label="Parcours">
+      <header class="home-head" data-reveal>
+        <div class="home-head__meta"><span class="mono-label">(06) — Parcours</span></div>
+        <h2 class="t-h2 home-head__title">Dix ans d'expériences.</h2>
+        <p class="t-body-2 home-head__note">2009 — aujourd'hui</p>
+      </header>
+      <p class="t-body-1 home-work__intro" data-reveal>Du stage de web design à la direction artistique multimédia : dix expériences, du print au produit digital, en agence, en freelance et en compagnie.</p>
+
+      <div class="timeline-wrap">
+        <div class="timeline__rail" aria-hidden="true"><span id="tl-fill"></span></div>
+        <ol class="timeline">
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2023 — aujourd'hui</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>Freelance &amp; autoformation</h3>
+                <span class="tl-row__tag">Freelance</span>
+              </div>
+              <p class="tl-row__role">UI/UX Designer &amp; Webdesigner <span>· Alfortville · Île-de-France</span></p>
+              <p class="tl-row__text">Identité visuelle et supports de communication pour Ameen's et La Relève Bariolée. Intégration de sites et prototypes en HTML/CSS/JavaScript, avec Penpot, design system et atomic design. Autoformation en développement front-end (42, OpenClassrooms).</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2021 — 2023</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>La Relève Bariolée</h3>
+                <span class="tl-row__tag">CDD</span>
+              </div>
+              <p class="tl-row__role">Directeur artistique multimédia <span>· Maisons-Alfort (94)</span></p>
+              <p class="tl-row__text">Création des supports graphiques des événements de la compagnie : affiches, flyers, banderoles, totems, signalétique, campagnes réseaux sociaux. Édition des dossiers de production et de diffusion des pièces de théâtre.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2020 — 2021</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>CLem &amp; CO</h3>
+                <span class="tl-row__tag">CDD</span>
+              </div>
+              <p class="tl-row__role">Directeur artistique multimédia / vendeur <span>· Alfortville</span></p>
+              <p class="tl-row__text">Conception de l'identité de marque, de la devanture, des flyers et des affiches. Sérigraphie textile (tote bag) et création d'une interface click &amp; collect.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2019 — 2020</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>Neopse</h3>
+                <span class="tl-row__tag">CDD</span>
+              </div>
+              <p class="tl-row__role">UI Designer &amp; développeur front-end <span>· Paris 07</span></p>
+              <p class="tl-row__text">Conception de l'interface de la billetterie Les Petits Billets, landing pages, évolution du framework propriétaire (Sass) et supports imprimés institutionnels. Collaboration avec le chef de projet et les développeurs pour l'intégration dans le CMS Symfony.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2018 — 2019</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>ÉCO Environnement</h3>
+                <span class="tl-row__tag">CDD</span>
+              </div>
+              <p class="tl-row__role">Directeur artistique multimédia <span>· Puteaux</span></p>
+              <p class="tl-row__text">Print : charte graphique et rapport annuel. Web : création et mise à jour des outils numériques, prototypage Adobe XD.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2016 — 2017</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>ITDBK</h3>
+                <span class="tl-row__tag">Freelance</span>
+              </div>
+              <p class="tl-row__role">Directeur artistique / webdesigner <span>· Phnom Penh</span></p>
+              <p class="tl-row__text">Direction artistique de Vendome Paris : logo, site web, affiche, PLV, packagings, leaflets. Suivi et mise à jour des fiches techniques et des supports.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2015</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>Métropole Média</h3>
+                <span class="tl-row__tag">Alternance</span>
+              </div>
+              <p class="tl-row__role">Directeur artistique junior <span>· Paris 07</span></p>
+              <p class="tl-row__text">Recherche iconographique, charte graphique, wireframes, refonte de sites, intégration, repasse et recette.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2014</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>Orange</h3>
+                <span class="tl-row__tag">Alternance</span>
+              </div>
+              <p class="tl-row__role">Graphiste multimédia, UX designer <span>· Kremlin-Bicêtre</span></p>
+              <p class="tl-row__text">Refonte du portail Orange : parcours utilisateur, conception graphique, illustration, motion design, tests utilisateurs, repasse et recettage.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2011 — 2012</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>K-nöe</h3>
+                <span class="tl-row__tag">Alternance</span>
+              </div>
+              <p class="tl-row__role">Graphiste multimédia <span>· Kremlin-Bicêtre</span></p>
+              <p class="tl-row__text">Sites internet événementiels (maquette, intégration), refonte de sites, print événementiel : logo, affiche, flyer, totem, billet, plan de salle.</p>
+            </div>
+          </li>
+          <li class="tl-row" data-reveal>
+            <span class="tl-row__period">2009 — 2010</span>
+            <span class="tl-row__dot" aria-hidden="true"></span>
+            <div class="tl-row__body">
+              <div class="tl-row__head">
+                <h3>NumerikvodkA</h3>
+                <span class="tl-row__tag">Stage</span>
+              </div>
+              <p class="tl-row__role">Web designer <span>· Paris 10</span></p>
+              <p class="tl-row__text">Concept boards, maquettes de sites internet, installation de CMS Drupal, bannières Flash et refonte de sites.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="parcours__grid">
+        <div class="home-panel home-panel--education" data-reveal>
+          <h3 class="home-panel__title"><span class="home-panel__index">A.</span> Formation</h3>
+          <ul class="edu">
+            <li class="edu__row">
+              <span class="edu__period">2023 — aujourd'hui</span>
+              <div class="edu__body">
+                <p class="edu__school">42 &amp; OpenClassrooms <span>· Autoformation</span></p>
+                <p class="edu__title">Piscine 42 (non terminée), formation développeur front-end OpenClassrooms (JavaScript), autoformation en intégration et design system. Projets personnels : Hexsart, portfolio 3D animé, application Next.js.</p>
+              </div>
+            </li>
+            <li class="edu__row">
+              <span class="edu__period">2016</span>
+              <div class="edu__body">
+                <p class="edu__school">L'école des Gobelins <span>· Paris 13</span></p>
+                <p class="edu__title">Bachelor Graphiste 3D Maya</p>
+              </div>
+            </li>
+            <li class="edu__row">
+              <span class="edu__period">2014 — 2015</span>
+              <div class="edu__body">
+                <p class="edu__school">L'École Multimédia <span>· Paris 03</span></p>
+                <p class="edu__title">BAC+3 Directeur artistique multimédia (Niveau 6 RNCP) · BAC+2 Graphiste multimédia (Niveau 5 RNCP)</p>
+              </div>
+            </li>
+            <li class="edu__row">
+              <span class="edu__period">2010</span>
+              <div class="edu__body">
+                <p class="edu__school">CNA-CEFAG <span>· Bagnolet</span></p>
+                <p class="edu__title">Intégrateur multimédia, BAC (Niveau 4 RNCP)</p>
+              </div>
+            </li>
+            <li class="edu__row">
+              <span class="edu__period">2006 — 2009</span>
+              <div class="edu__body">
+                <p class="edu__school">Lycée Alfred Costes <span>· Bobigny</span></p>
+                <p class="edu__title">BAC pro Artisanat et métiers d'art, option communication graphique · BEP Communication et industries graphiques</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="parcours__side">
+          <div class="home-panel" data-reveal>
+            <h3 class="home-panel__title"><span class="home-panel__index">B.</span> Engagement</h3>
+            <p class="home-panel__strong">Présidente de l'association G-earth</p>
+            <p class="home-panel__meta">2020 — 2022 · Paris</p>
+            <p class="home-panel__text">Organisme à but non lucratif engagé dans l'agriculture urbaine et les circuits courts.</p>
+          </div>
+          <div class="home-panel" data-reveal>
+            <h3 class="home-panel__title"><span class="home-panel__index">C.</span> Passions</h3>
+            <ul class="home-tools">
+              <li>Aquarelle</li><li>Light painting</li><li>Jardinage</li><li>Ski</li><li>Escalade</li><li>Saxophone</li>
+            </ul>
+          </div>
+          <div class="home-panel" data-reveal>
+            <h3 class="home-panel__title"><span class="home-panel__index">D.</span> CV en ligne</h3>
+            <p class="home-panel__text">Ce parcours est mon CV interactif : il reprend les dix expériences et la formation de mon CV à jour.</p>
+            <a class="link-arrow" href="../portfolio-2026/downloads/CV_Quenedie_Moindze_UI.pdf" download>
+              <span class="crochet">[</span>
+              <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="crochet">]</span>
+              <span class="link-arrow__label">Télécharger le CV UI Designer</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Pied de page / contact -->
+  <!-- 07 — CONTACT -->
   <footer class="site-footer" id="contact">
     <div class="site-footer__inner">
       <div class="site-footer__call" data-reveal>
-        <h2 class="t-h2">Parlons de votre prochain projet.</h2>
+        <p class="mono-label">(07) — Contact</p>
+        <p class="home-contact__kicker">Vous recrutez en UI design ou direction artistique digitale ?</p>
+        <h2 class="t-h2">Travaillons ensemble.<span class="home-contact__arrow" aria-hidden="true"> ↗</span></h2>
         <address class="contact-block">
-          <span class="contact-row"><span class="meta-label">Atelier</span><span class="meta-value">Atelier Nord</span></span>
-          <span class="contact-row"><span class="meta-label">Adresse</span><span class="meta-value">14 rue des Cimes, 69000 Lyon — adresse fictive</span></span>
           <span class="contact-row contact-row--email">
             <span class="meta-label">E-mail</span>
-            <a class="link-underline meta-value" href="mailto:bonjour@atelier-nord.example">bonjour@atelier-nord.example</a>
-            <button type="button" class="copy-btn" id="copyEmail" data-email="bonjour@atelier-nord.example">Copier l'e-mail</button>
+            <a class="link-underline meta-value" href="mailto:quenedie.moindze@gmail.com">quenedie.moindze@gmail.com</a>
+            <button type="button" class="copy-btn" id="copyEmail" data-email="quenedie.moindze@gmail.com">Copier l'e-mail</button>
           </span>
+          <span class="contact-row"><span class="meta-label">Téléphone</span><a class="link-underline meta-value" href="tel:+33646537552">06 46 53 75 52</a></span>
+          <span class="contact-row"><span class="meta-label">Localisation</span><span class="meta-value">Alfortville · Paris / Île-de-France</span></span>
+          <span class="contact-row"><span class="meta-label">Liens</span><a class="link-underline meta-value" href="https://www.linkedin.com/in/blackiceberg" target="_blank" rel="noopener">LinkedIn</a><a class="link-underline meta-value" href="https://github.com/Blackiceberg" target="_blank" rel="noopener">GitHub</a><a class="link-underline meta-value" href="../portfolio-2026/downloads/CV_Quenedie_Moindze_UI.pdf" download>CV UI Designer (PDF)</a><a class="link-underline meta-value" href="../portfolio-2026/downloads/CV_Quenedie_Moindze_DA.pdf" download>CV DA (PDF)</a></span>
         </address>
+        <p class="t-body-2 home-contact__note">Île-de-France · Hybride · Télétravail</p>
       </div>
       <ul class="site-footer__nav">
         <li><a class="link-arrow" href="#travaux"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Travaux</span></a></li>
-        <li><a class="link-arrow" href="#studio"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Studio</span></a></li>
-        <li><a class="link-arrow" href="#methodes"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Méthodes</span></a></li>
+        <li><a class="link-arrow" href="#profil"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Profil</span></a></li>
+        <li><a class="link-arrow" href="#services"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Compétences</span></a></li>
+        <li><a class="link-arrow" href="#methode"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Méthode</span></a></li>
+        <li><a class="link-arrow" href="#parcours"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Parcours</span></a></li>
         <li><a class="link-arrow" href="#contact"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Contact</span></a></li>
       </ul>
       <div class="site-footer__legal">
-        <p class="t-body-2">© 2026 Atelier Nord — page fictive de démonstration.</p>
-        <p class="t-body-2">Système et mécanismes recréés à des fins d'étude.</p>
+        <p class="t-body-2">© 2026 Quénédie Moindzé — Tous droits réservés.</p>
+        <p class="t-body-2">Design reconstruit d'après l'étude éditoriale REF (démonstration).</p>
         <p class="t-body-2"><a class="link-underline" href="CREDITS.md">Crédits médias</a></p>
       </div>
     </div>

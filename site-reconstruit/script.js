@@ -1,4 +1,4 @@
-/* Page reconstruite — mécanismes décrits dans ../mechanisms/ */
+/* Portfolio reconstruit — mécanismes décrits dans ../mechanisms/ */
 (function () {
   'use strict';
 
@@ -18,18 +18,20 @@
   let ticking = false;
 
   function onScroll() {
-    const y = window.scrollY;
-    if (y > 80) {
-      header.classList.add('is-fixed');
-    } else {
-      header.classList.remove('is-fixed', 'is-hidden');
+    if (header) {
+      const y = window.scrollY;
+      if (y > 80) {
+        header.classList.add('is-fixed');
+      } else {
+        header.classList.remove('is-fixed', 'is-hidden');
+      }
+      if (y > lastY + 4 && y > 160 && !document.body.classList.contains('menu-open')) {
+        header.classList.add('is-hidden');
+      } else if (y < lastY - 4) {
+        header.classList.remove('is-hidden');
+      }
+      lastY = y;
     }
-    if (y > lastY + 4 && y > 160 && !document.body.classList.contains('menu-open')) {
-      header.classList.add('is-hidden');
-    } else if (y < lastY - 4) {
-      header.classList.remove('is-hidden');
-    }
-    lastY = y;
     updateSpy();
     updateChapterActive();
     ticking = false;
@@ -153,24 +155,30 @@
   const workTrigger = document.getElementById('workTrigger');
 
   function setSubmenu(open) {
+    if (!submenu || !workTrigger) return;
     submenu.classList.toggle('is-open', open);
     submenu.setAttribute('aria-hidden', String(!open));
     workTrigger.setAttribute('aria-expanded', String(open));
     body.classList.toggle('menu-open', open);
     html.style.overflow = open ? 'hidden' : '';
   }
-  workTrigger.addEventListener('click', function () {
-    setSubmenu(!submenu.classList.contains('is-open'));
-  });
-  submenu.querySelectorAll('[data-close-submenu]').forEach(function (el) {
-    el.addEventListener('click', function () { setSubmenu(false); });
-  });
+  if (workTrigger) {
+    workTrigger.addEventListener('click', function () {
+      setSubmenu(!submenu.classList.contains('is-open'));
+    });
+  }
+  if (submenu) {
+    submenu.querySelectorAll('[data-close-submenu]').forEach(function (el) {
+      el.addEventListener('click', function () { setSubmenu(false); });
+    });
+  }
 
   /* --- Menu mobile --- */
   const burger = document.getElementById('burgerBtn');
   const mobileMenu = document.getElementById('mobileMenu');
 
   function setMobileMenu(open) {
+    if (!burger || !mobileMenu) return;
     burger.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
     mobileMenu.classList.toggle('is-open', open);
@@ -178,12 +186,16 @@
     body.classList.toggle('menu-open', open);
     html.style.overflow = open ? 'hidden' : '';
   }
-  burger.addEventListener('click', function () {
-    setMobileMenu(!mobileMenu.classList.contains('is-open'));
-  });
-  mobileMenu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { setMobileMenu(false); });
-  });
+  if (burger) {
+    burger.addEventListener('click', function () {
+      setMobileMenu(!mobileMenu.classList.contains('is-open'));
+    });
+  }
+  if (mobileMenu) {
+    mobileMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMobileMenu(false); });
+    });
+  }
 
   /* --- Échap ferme tout --- */
   document.addEventListener('keydown', function (e) {
@@ -195,15 +207,18 @@
 
   /* --- Bascule de thème (transition de fond de page) --- */
   const themeBtn = document.getElementById('themeBtn');
-  themeBtn.addEventListener('click', function () {
-    const light = body.classList.toggle('theme-light');
-    body.classList.toggle('theme-dark', !light);
-  });
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      const light = body.classList.toggle('theme-light');
+      body.classList.toggle('theme-dark', !light);
+    });
+  }
 
   /* --- Toast --- */
   const toast = document.getElementById('toast');
   let toastTimer;
   function showToast(msg) {
+    if (!toast) return;
     toast.textContent = msg;
     toast.classList.add('is-visible');
     clearTimeout(toastTimer);
@@ -212,7 +227,7 @@
 
   /* --- Bouton « Copié ! » --- */
   const copyBtn = document.getElementById('copyEmail');
-  const copyLabel = copyBtn.textContent;
+  const copyLabel = copyBtn ? copyBtn.textContent : '';
   let copyTimer;
 
   function fallbackCopy(text) {
@@ -244,22 +259,24 @@
     }, 2000);
   }
 
-  copyBtn.addEventListener('click', function () {
-    const email = copyBtn.getAttribute('data-email');
-    if (fallbackCopy(email)) {
-      markCopied(true);
-      return;
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(email).then(function () {
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      const email = copyBtn.getAttribute('data-email');
+      if (fallbackCopy(email)) {
         markCopied(true);
-      }).catch(function () {
+        return;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(function () {
+          markCopied(true);
+        }).catch(function () {
+          markCopied(false);
+        });
+      } else {
         markCopied(false);
-      });
-    } else {
-      markCopied(false);
-    }
-  });
+      }
+    });
+  }
 
   /* --- Vidéo d'en-tête : pause / lecture --- */
   const heroVideo = document.getElementById('heroVideo');
@@ -285,44 +302,72 @@
     heroVideo.addEventListener('pause', syncVideo);
     syncVideo();
   }
+  /* Mouvement réduit : toutes les vidéos restent en pause. */
+  if (reduceMotion) {
+    document.querySelectorAll('video').forEach(function (v) {
+      v.removeAttribute('autoplay');
+      try { v.pause(); } catch (e) {}
+    });
+  }
+  /* Lecteur des chapitres : les vidéos ne chargent que lorsqu'elles sont visibles. */
+  if ('IntersectionObserver' in window) {
+    const videoIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        const v = entry.target;
+        if (entry.isIntersecting) {
+          if (v.dataset.autoplay === 'true' && !reduceMotion) v.play().catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.chapter__media video').forEach(function (v) { videoIo.observe(v); });
+  }
 
   /* --- Curseur contextuel --- */
   const cursor = document.getElementById('cursor');
-  const cursorLabel = cursor.querySelector('.cursor__label');
+  const cursorLabel = cursor ? cursor.querySelector('.cursor__label') : null;
   let curX = -100, curY = -100, tx = -100, ty = -100;
 
-  window.addEventListener('pointermove', function (e) {
-    tx = e.clientX; ty = e.clientY;
-    const target = e.target.closest('[data-cursor]');
-    if (target) {
-      cursorLabel.textContent = target.getAttribute('data-cursor');
-      cursor.classList.add('is-visible');
-    } else {
-      cursor.classList.remove('is-visible');
-    }
-  }, { passive: true });
+  if (cursor && cursorLabel) {
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      const target = e.target.closest('[data-cursor]');
+      if (target) {
+        cursorLabel.textContent = target.getAttribute('data-cursor');
+        cursor.classList.add('is-visible');
+      } else {
+        cursor.classList.remove('is-visible');
+      }
+    }, { passive: true });
 
-  function cursorLoop() {
-    curX += (tx - curX) * 0.18;
-    curY += (ty - curY) * 0.18;
-    cursor.style.transform = 'translate3d(' + (curX + 12) + 'px, ' + (curY + 12) + 'px, 0)';
-    window.requestAnimationFrame(cursorLoop);
+    function cursorLoop() {
+      curX += (tx - curX) * 0.18;
+      curY += (ty - curY) * 0.18;
+      cursor.style.transform = 'translate3d(' + (curX + 12) + 'px, ' + (curY + 12) + 'px, 0)';
+      window.requestAnimationFrame(cursorLoop);
+    }
+    if (!reduceMotion) { cursorLoop(); }
   }
-  if (!reduceMotion) { cursorLoop(); }
 
   /* --- Panneau cookies --- */
   const consent = document.getElementById('consent');
-  setTimeout(function () { consent.classList.add('is-visible'); }, 700);
-  consent.querySelectorAll('[data-consent-choice]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      consent.classList.remove('is-visible');
-      setTimeout(function () { consent.classList.add('is-hidden'); }, 320);
-      showToast('Choix enregistré (démo)');
+  if (consent) {
+    setTimeout(function () { consent.classList.add('is-visible'); }, 700);
+    consent.querySelectorAll('[data-consent-choice]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        consent.classList.remove('is-visible');
+        setTimeout(function () { consent.classList.add('is-hidden'); }, 320);
+        showToast('Choix enregistré');
+      });
     });
-  });
-  document.getElementById('manageConsent').addEventListener('click', function () {
-    showToast('Panneau détaillé (non inclus dans la démo)');
-  });
+    const manageConsent = document.getElementById('manageConsent');
+    if (manageConsent) {
+      manageConsent.addEventListener('click', function () {
+        showToast('Panneau détaillé (non inclus dans la démo)');
+      });
+    }
+  }
 
   /* --- Scrollspy : aria-current + hash mis à jour --- */
   const spyLinks = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
@@ -388,4 +433,50 @@
 
   window.addEventListener('load', updateSpy);
   updateSpy();
+
+  /* --- Accueil : timecode HUD (décor) --- */
+  const hudTime = document.getElementById('hudTime');
+  if (hudTime && !reduceMotion) {
+    const start = performance.now();
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tickHud() {
+      const t = (performance.now() - start) / 1000;
+      const h = Math.floor(t / 3600);
+      const m = Math.floor((t % 3600) / 60);
+      const s = Math.floor(t % 60);
+      const f = Math.floor((t % 1) * 25);
+      hudTime.textContent = pad(h) + ':' + pad(m) + ':' + pad(s) + ':' + pad(f);
+      window.requestAnimationFrame(tickHud);
+    }
+    window.requestAnimationFrame(tickHud);
+  }
+
+  /* --- Accueil : parallaxe douce du portrait --- */
+  const parallaxEl = document.querySelector('[data-parallax]');
+  if (parallaxEl && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    window.addEventListener('pointermove', function (e) {
+      const rx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ry = (e.clientY / window.innerHeight - 0.5) * 2;
+      parallaxEl.style.setProperty('--par-x', (-rx * 8).toFixed(2));
+      parallaxEl.style.setProperty('--par-y', (-ry * 8).toFixed(2));
+    }, { passive: true });
+  }
+
+  /* --- Accueil : filet vert de la ligne de temps (parcours) --- */
+  const timelineWrap = document.querySelector('.timeline-wrap');
+  const tlFill = document.getElementById('tl-fill');
+  if (timelineWrap && tlFill) {
+    if (reduceMotion) {
+      tlFill.style.transform = 'scaleY(1)';
+    } else {
+      const updateRail = function () {
+        const r = timelineWrap.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.74 - r.top) / Math.max(1, r.height * 0.92)));
+        tlFill.style.transform = 'scaleY(' + p.toFixed(3) + ')';
+      };
+      window.addEventListener('scroll', updateRail, { passive: true });
+      window.addEventListener('resize', updateRail, { passive: true });
+      updateRail();
+    }
+  }
 })();
