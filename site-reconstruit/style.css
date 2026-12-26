@@ -90,10 +90,11 @@ img, svg { display: block; }
 
 .logo {
   font-family: var(--font-sans);
-  font-size: clamp(28px, 9vw, 96px);
-  line-height: 0.82;
+  font-size: clamp(22px, 4.4vw, 64px);
+  line-height: 0.9;
   font-weight: var(--font-weight-book);
   letter-spacing: var(--tracking-tighter);
+  white-space: nowrap;
   transition: font-size var(--duration-base) var(--ease-power2Out);
 }
 
@@ -309,13 +310,12 @@ body.theme-light .btn:hover, body.theme-light .btn:focus-visible {
   .main-nav { display: block; }
   .main-nav ul { display: flex; gap: 24px; }
   .burger { display: none; }
-  .logo { font-size: clamp(48px, 14vw, 180px); }
 }
 
 /* ---------- Héros ---------- */
 .hero {
   min-height: 100vh;
-  padding: calc(var(--header-height) + 16px) var(--grid-margin) 16px;
+  padding: calc(var(--header-height) + 24px) var(--grid-margin) 16px;
 }
 .hero__grid {
   display: grid;
