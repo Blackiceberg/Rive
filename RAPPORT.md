@@ -93,7 +93,7 @@ OK  #contact   « Contact » (pied de page)
 ### Comportements (Brave headless via CDP)
 - Bouton copier (vrai clic) : libellé « Copié ! », classe `is-copied`, toast « Adresse e-mail copiée », retour à « Copier l'e-mail » après 2 s.
 - Clic sur « Méthodes » (défilement fluide) : hash final `#methodes`, `aria-current="true"` sur le lien, section à 48 px sous le haut.
-- Scrollspy : `studio` → `#studio` / studio ; `travaux` → `#travaux` / travaux ; `methodes` → `#methodes` / methodes ; `contact` → `#contact` / contact. (Galerie et projets ne sont pas des entrées de menu : le spymet en évidence la dernière entrée traversée, puis `contact` en bas de page.)
+- Scrollspy : `studio` → `#studio` / studio ; `travaux` → `#travaux` / travaux ; `methodes` → `#methodes` / methodes ; `contact` → `#contact` / contact. (Galerie et projets ne sont pas des entrées de menu : le scrollspy met en évidence la dernière entrée traversée, puis `contact` en bas de page.)
 - Menu mobile : ouverture par le burger (`aria-expanded="true"`), clic sur un lien → fermé (`aria-expanded="false"`), hash mis à jour.
 - Largeur mobile : 390 px, aucun débordement horizontal (`scrollWidth` = 390).
 - Lightbox : voir étape 5.
