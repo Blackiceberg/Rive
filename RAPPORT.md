@@ -151,6 +151,7 @@ rive . --artboard=Demo
 ## 5. Git
 
 ```
+ebf56ad Étape 8 : portfolio réel — accueil façon Diego Gomes (héros, parcours et CV interactif) et études de cas Les Petits Billets, WildEscape, Vendome Paris
 e67e950 Étape 7 : navigation des chapitres cliquables (titres empilés, texte collant, accordéon mobile), suppression du bandeau sous la vidéo et de la galerie
 c4aee15 Rapport : correction d'une coquille
 77f2e40 Rapport final mis à jour : structure, ancres, médias et nouveaux composants Rive
