@@ -3,7 +3,7 @@
          Chaque placement possède sa propre instance de view model (isStateful="true")
          et surcharge les textes / l'image, pour montrer que les composants sont réutilisables. -->
     <Artboard isComponent="true" styleId="10:5" defaultStateMachineId="10:7" x="0" y="1000"
-              width="1280" height="1160" name="Demo" id="10:2">
+              width="1280" height="1520" name="Demo" id="10:2">
         <LayoutComponentStyle name="Demo Style" id="10:5"/>
         <Fill name="Background">
             <SolidColor colorValue="FF000000" name="Color"/>
@@ -129,6 +129,44 @@
                 <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="8:46"/>
             </ViewModelInstance>
             <NestedStateMachine animationId="8:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Lecteur vidéo -->
+        <NestedArtboard artboardId="11:2" isStateful="true" x="64" y="1200" name="LecteurVideo" id="10:32">
+            <ViewModelInstance viewModelId="11:40" exports="true" name="Video Instance" id="10:62">
+                <ViewModelInstanceString propertyValue="Vidéo de présentation" viewModelPropertyId="11:41"/>
+                <ViewModelInstanceString propertyValue="Lire" viewModelPropertyId="11:42"/>
+                <ViewModelInstanceString propertyValue="Arrêter" viewModelPropertyId="11:43"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="11:44"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="11:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Bouton copier -->
+        <NestedArtboard artboardId="12:2" isStateful="true" x="570" y="1210" name="BoutonCopier" id="10:33">
+            <ViewModelInstance viewModelId="12:40" exports="true" name="Copier Instance" id="10:63">
+                <ViewModelInstanceString propertyValue="Copier l'e-mail" viewModelPropertyId="12:41"/>
+                <ViewModelInstanceString propertyValue="Copié !" viewModelPropertyId="12:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="12:43"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="12:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="12:45"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="12:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- Sommaire actif (entrée 02 active) -->
+        <NestedArtboard artboardId="13:2" isStateful="true" x="910" y="1180" name="SommaireActif" id="10:34">
+            <ViewModelInstance viewModelId="13:40" exports="true" name="Sommaire Instance" id="10:64">
+                <ViewModelInstanceString propertyValue="01 Studio" viewModelPropertyId="13:41"/>
+                <ViewModelInstanceString propertyValue="02 Travaux" viewModelPropertyId="13:42"/>
+                <ViewModelInstanceString propertyValue="03 Méthodes" viewModelPropertyId="13:43"/>
+                <ViewModelInstanceString propertyValue="04 Contact" viewModelPropertyId="13:44"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="13:45"/>
+                <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="13:46"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="13:47"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="13:48"/>
+            </ViewModelInstance>
+            <NestedStateMachine animationId="13:7" name="SM"/>
         </NestedArtboard>
 
         <StateMachine name="Demo" id="10:7">
