@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Nord — Étude de cas fictive</title>
+  <meta name="description" content="Page de démonstration fictive : système de design et mécanismes recréés à partir d'une direction artistique éditoriale noir et blanc.">
+  <link rel="stylesheet" href="../design-system/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- En-tête -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="logo" href="#contenu" aria-label="Atelier Nord — accueil">ATELIER<br>NORD</a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><button type="button" class="nav-link is-active" id="workTrigger" aria-expanded="false" aria-controls="workSubmenu"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Travaux</span><span class="crochet crochet--r" aria-hidden="true">]</span></button></li>
+          <li><a class="nav-link" href="#intro"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Studio</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
+          <li><a class="nav-link" href="#services"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Méthodes</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
+          <li><a class="nav-link" href="#footer"><span class="crochet crochet--l" aria-hidden="true">[</span><span class="nav-link__label">Contact</span><span class="crochet crochet--r" aria-hidden="true">]</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--outline" id="contactBtn"><span class="btn__label">Contact</span></button>
+        <button type="button" class="btn btn--icon" id="themeBtn" aria-label="Basculer le thème clair / sombre" title="Basculer le thème">
+          <span aria-hidden="true">◐</span>
+        </button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="burger__line burger__line--top"></span>
+          <span class="burger__line burger__line--mid"></span>
+          <span class="burger__line burger__line--bot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sous-menu Travaux -->
+  <div class="submenu" id="workSubmenu" role="menu" aria-hidden="true">
+    <div class="submenu__overlay" data-close-submenu></div>
+    <div class="submenu__panel">
+      <button type="button" class="text-btn submenu__back" data-close-submenu>
+        <span class="crochet">[</span>
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M8.5 13.5 3 8l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="crochet">]</span> Retour
+      </button>
+      <nav class="submenu__cats" aria-label="Catégories de travaux">
+        <a href="#solutions" class="submenu__cat" style="--index:0">Site vitrine <span class="submenu__count">04</span></a>
+        <a href="#solutions" class="submenu__cat" style="--index:1">Application mobile <span class="submenu__count">02</span></a>
+        <a href="#solutions" class="submenu__cat" style="--index:2">Commerce en ligne <span class="submenu__count">06</span></a>
+        <a href="#solutions" class="submenu__cat" style="--index:3">Expérience en salle <span class="submenu__count">01</span></a>
+      </nav>
+      <ul class="submenu__works" aria-label="Projets récents">
+        <li><a href="#related" class="submenu__work"><span class="mini-media mini-media--a"></span><span>Maison Kora</span></a></li>
+        <li><a href="#related" class="submenu__work"><span class="mini-media mini-media--b"></span><span>Volt Atelier</span></a></li>
+        <li><a href="#related" class="submenu__work"><span class="mini-media mini-media--c"></span><span>Terre &amp; Fil</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Menu mobile">
+      <a href="#intro">Studio</a>
+      <a href="#solutions">Travaux</a>
+      <a href="#services">Méthodes</a>
+      <a href="#footer">Contact</a>
+    </nav>
+  </div>
+
+  <main id="contenu">
+    <!-- Héros -->
+    <section class="hero">
+      <div class="hero__grid">
+        <h1 class="hero__title t-h1" data-reveal>Moderniser une marque de plein air bien établie</h1>
+      </div>
+      <dl class="hero__meta" data-reveal>
+        <div class="meta-item"><dt class="meta-label">Client</dt><dd class="meta-value">Maison Kora</dd></div>
+        <div class="meta-item"><dt class="meta-label">Secteur</dt><dd class="meta-value">Équipement de montagne</dd></div>
+        <div class="meta-item"><dt class="meta-label">Catégorie</dt><dd class="meta-value">Commerce en ligne</dd></div>
+        <div class="meta-item meta-item--end"><dt class="meta-label">Réf.</dt><dd class="meta-value">AN-2048</dd></div>
+      </dl>
+      <div class="hero__media media" data-cursor="Lire la vidéo" tabindex="0" role="button" aria-label="Lire la vidéo de présentation">
+        <div class="media__art media__art--hero"></div>
+        <span class="marquee" aria-hidden="true">
+          <span class="marquee__track">
+            <span class="marquee__item">Lire la vidéo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 9.5 4.75 17.727V1.273z" fill="currentColor"/></svg></span>
+            <span class="marquee__item">Lire la vidéo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 9.5 4.75 17.727V1.273z" fill="currentColor"/></svg></span>
+            <span class="marquee__item">Lire la vidéo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 9.5 4.75 17.727V1.273z" fill="currentColor"/></svg></span>
+          </span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="intro" id="intro">
+      <div class="intro__col" data-reveal>
+        <h2 class="t-h5 intro__label">Mandat</h2>
+        <div class="intro__texts">
+          <p class="t-body-1">Une marque d'équipement née dans un garage de quartier devait passer d'une communauté fidèle à une présence internationale. La plateforme historique ne tenait plus la charge des ventes et ne reflétait plus l'identité de la maison.</p>
+          <p class="t-body-1">Nous avons conçu une nouvelle vitrine numérique fondée sur un équilibre : une esthétique sobre, presque documentaire, et un parcours d'achat inspiré des applications. Le récit de marque et la performance commerciale avancent désormais ensemble.</p>
+        </div>
+        <a class="link-arrow" href="#solutions">
+          <span class="crochet">[</span>
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="crochet">]</span>
+          <span class="link-arrow__label">Voir le site (démo)</span>
+        </a>
+      </div>
+      <div class="intro__col" data-reveal>
+        <h2 class="t-h5 intro__label">Résultats</h2>
+        <ul class="results">
+          <li><span class="t-h4">+42 %</span><span class="text-btn">de commandes mobiles</span></li>
+          <li><span class="t-h4">1,3 s</span><span class="text-btn">de chargement médian</span></li>
+          <li><span class="t-h4">-28 %</span><span class="text-btn">de coût par commande</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="quote-section" data-reveal>
+      <blockquote class="t-quote quote-section__text">« L'équipe a compris nos enjeux commerciaux, mais surtout elle a respecté ce qui rend notre marque reconnaissable. Le résultat est fidèle à qui nous sommes. »</blockquote>
+      <div class="quote-section__source">
+        <span class="square" aria-hidden="true"></span>
+        <p class="t-h5">Camille Vasseur, directrice générale</p>
+      </div>
+    </section>
+
+    <!-- Solutions / chapitres collants -->
+    <section class="solutions" id="solutions" aria-label="Solutions">
+      <article class="chapter" data-chapter>
+        <div class="chapter__bar">
+          <h2 class="chapter__heading t-h5"><span class="chapter__num">01</span><span class="chapter__title">Servir deux publics à la fois</span></h2>
+        </div>
+        <div class="chapter__content">
+          <div class="chapter__text">
+            <p class="t-body-1">La plateforme devait parler aux habitués — attachés à l'authenticité — et à un public plus large, guidé par des achats directs. Le récit documentaire occupe la page d'accueil, tandis que le catalogue reste accessible en deux clics.</p>
+            <p class="t-body-1">Un système de modules réutilisables permet à l'équipe interne d'ajouter reportages, sorties de produit et éditoriaux sans développeur.</p>
+          </div>
+          <div class="chapter__media">
+            <div class="mask-animate"><div class="media__art media__art--a" data-cursor="Ouvrir la galerie"></div></div>
+            <div class="mask-animate"><div class="media__art media__art--b" data-cursor="Ouvrir la galerie"></div></div>
+            <div class="mask-animate"><div class="media__art media__art--c" data-cursor="Ouvrir la galerie"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter" data-chapter>
+        <div class="chapter__bar">
+          <h2 class="chapter__heading t-h5"><span class="chapter__num">02</span><span class="chapter__title">Repenser le rythme des sorties</span></h2>
+        </div>
+        <div class="chapter__content">
+          <div class="chapter__text">
+            <p class="t-body-1">Chaque série limitée a un compteur et un accès anticipé pour les membres. Les annonces se préparent comme des éditos : visuels grands formats, texte court, date unique.</p>
+            <p class="t-body-1">Les files d'attente sont visuelles et calmes : la page reste lisible même quand la demande est forte.</p>
+          </div>
+          <div class="chapter__media">
+            <div class="mask-animate"><div class="media__art media__art--d" data-cursor="Ouvrir la galerie"></div></div>
+            <div class="mask-animate"><div class="media__art media__art--e" data-cursor="Ouvrir la galerie"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter" data-chapter>
+        <div class="chapter__bar">
+          <h2 class="chapter__heading t-h5"><span class="chapter__num">03</span><span class="chapter__title">Des espaces dédiés à la culture et au commerce</span></h2>
+        </div>
+        <div class="chapter__content">
+          <div class="chapter__text">
+            <p class="t-body-1">Le journal de la marque, les rendez-vous en boutique et le catalogue vivent côte à côte sans jamais se mélanger. Chaque espace a son propre rythme typographique.</p>
+            <p class="t-body-1">Les fiches produit sont sobres : une photo, une matière, une coupe, un prix. Rien d'autre.</p>
+          </div>
+          <div class="chapter__media">
+            <div class="mask-animate"><div class="media__art media__art--f" data-cursor="Ouvrir la galerie"></div></div>
+            <div class="mask-animate"><div class="media__art media__art--g" data-cursor="Ouvrir la galerie"></div></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <h2 class="t-h2 services__title" data-reveal>Notre rôle sur le projet</h2>
+      <div class="services__list">
+        <div class="service" data-reveal>
+          <h3 class="t-h5">Stratégie</h3>
+          <ul>
+            <li class="text-btn">Positionnement de marque</li>
+            <li class="text-btn">Architecture de l'information</li>
+            <li class="text-btn">Stratégie de contenu</li>
+            <li class="text-btn">Mesure et optimisation</li>
+          </ul>
+        </div>
+        <div class="service" data-reveal>
+          <h3 class="t-h5">Technologie</h3>
+          <ul>
+            <li class="text-btn">Développement front et back</li>
+            <li class="text-btn">Tests automatisés et manuels</li>
+            <li class="text-btn">Performance et accessibilité</li>
+            <li class="text-btn">Intégration des paiements</li>
+          </ul>
+        </div>
+        <div class="service" data-reveal>
+          <h3 class="t-h5">Design</h3>
+          <ul>
+            <li class="text-btn">Direction artistique</li>
+            <li class="text-btn">Design d'interface</li>
+            <li class="text-btn">Design system</li>
+            <li class="text-btn">Prototypage animé</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Autres projets -->
+    <section class="related" id="related">
+      <header class="related__head" data-reveal>
+        <h2 class="t-h2">Autres projets</h2>
+        <a class="nav-link" href="#contenu"><span class="crochet" aria-hidden="true">[</span><span class="nav-link__label">Tout voir</span><span class="crochet" aria-hidden="true">]</span></a>
+      </header>
+      <div class="related__grid">
+        <a class="card" href="#related" data-reveal data-cursor="Voir le projet">
+          <div class="card__media"><div class="media__art media__art--h"></div></div>
+          <div class="card__info"><span class="t-h4">Maison Kora</span><span class="text-btn">Commerce en ligne</span></div>
+        </a>
+        <a class="card" href="#related" data-reveal data-cursor="Voir le projet">
+          <div class="card__media"><div class="media__art media__art--i"></div></div>
+          <div class="card__info"><span class="t-h4">Volt Atelier</span><span class="text-btn">Site vitrine</span></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer" id="footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__call" data-reveal>
+        <h2 class="t-h2">Parlons de votre prochain projet.</h2>
+        <button type="button" class="link-underline text-btn" id="footerContact">Écrire à l'atelier</button>
+      </div>
+      <ul class="site-footer__nav">
+        <li><a class="link-arrow" href="#solutions"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Travaux</span></a></li>
+        <li><a class="link-arrow" href="#intro"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Studio</span></a></li>
+        <li><a class="link-arrow" href="#services"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Méthodes</span></a></li>
+        <li><a class="link-arrow" href="#footer"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Contact</span></a></li>
+      </ul>
+      <div class="site-footer__legal">
+        <p class="t-body-2">© 2026 Atelier Nord — page fictive de démonstration.</p>
+        <p class="t-body-2">Système et mécanismes recréés à des fins d'étude.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Panneau cookies -->
+  <aside class="consent" id="consent" aria-label="Gestion des cookies">
+    <div class="consent__head">
+      <span class="consent__icon" aria-hidden="true"></span>
+      <span class="text-btn">Cookies</span>
+    </div>
+    <p class="t-body-2 consent__title">Nous utilisons des cookies sur ce site.</p>
+    <p class="t-body-2">Ce site de démonstration n'en dépose aucun. Les boutons servent uniquement à illustrer le mécanisme.</p>
+    <div class="consent__actions">
+      <button type="button" class="btn btn--outline btn--block" data-consent-choice>Tout accepter</button>
+      <button type="button" class="btn btn--outline btn--block" data-consent-choice>Nécessaires seulement</button>
+      <button type="button" class="btn btn--outline btn--block" id="manageConsent">Gérer les cookies</button>
+    </div>
+  </aside>
+
+  <!-- Curseur contextuel -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- Modale (aperçu média) -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Aperçu média" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__inner">
+      <div class="media__art media__art--hero modal__art"></div>
+      <button type="button" class="btn btn--outline modal__close" data-close-modal aria-label="Fermer">Fermer ×</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
