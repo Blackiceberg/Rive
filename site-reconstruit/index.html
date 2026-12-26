@@ -76,7 +76,6 @@
       <a href="#studio">Studio</a>
       <a href="#travaux">Travaux</a>
       <a href="#methodes">Méthodes</a>
-      <a href="#galerie">Galerie</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -108,14 +107,7 @@
             <span class="marquee__item">Lire la vidéo <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 9.5 4.75 17.727V1.273z" fill="currentColor"/></svg></span>
           </span>
         </span>
-      </div>
-
-      <ul class="hero__strip" aria-label="Quatre visuels de l'étude de cas">
-        <li><img src="assets/1366919.webp" width="800" height="1200" loading="lazy" alt="Chaîne de montagnes enneigées sous un ciel clair"></li>
-        <li><img src="assets/11734366.webp" width="1200" height="800" loading="lazy" alt="Groupe de randonneurs équipés sur un sentier rocheux de montagne"></li>
-        <li><img src="assets/37443512.webp" width="1200" height="800" loading="lazy" alt="Mains d'artisan travaillant le cuir avec des outils sur un établi"></li>
-        <li><img src="assets/38920408.webp" width="800" height="1200" loading="lazy" alt="Randonneur sur un sentier alpin entouré de montagnes"></li>
-      </ul>
+            </div>
     </section>
 
     <!-- Intro / Studio -->
@@ -153,13 +145,19 @@
       </div>
     </section>
 
-    <!-- Travaux / chapitres collants -->
+    <!-- Travaux / chapitres : titres empilés et cliquables (bureau), accordéon (mobile) -->
     <section class="solutions" id="travaux" aria-label="Travaux — cinq chapitres">
-      <article class="chapter" id="chapitre-01" data-chapter>
+      <article class="chapter" id="chapitre-01" data-chapter style="--i: 0">
         <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5"><span class="chapter__num">01</span><span class="chapter__title">Servir deux publics à la fois</span></h2>
+          <h2 class="chapter__heading t-h5">
+            <button type="button" class="chapter__btn" id="chapter-btn-01" data-chapter-btn aria-controls="chapter-panel-01" aria-expanded="true">
+              <span class="chapter__num">01</span>
+              <span class="chapter__title">Servir deux publics à la fois</span>
+              <span class="chapter__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
         </div>
-        <div class="chapter__content">
+        <div class="chapter__content" id="chapter-panel-01" role="region" aria-labelledby="chapter-btn-01">
           <div class="chapter__text">
             <p class="t-body-1">La plateforme devait parler aux habitués — attachés à l'authenticité — et à un public plus large, guidé par des achats directs. Le récit documentaire occupe la page d'accueil, tandis que le catalogue reste accessible en deux clics.</p>
             <p class="t-body-1">Un système de modules réutilisables permet à l'équipe interne d'ajouter reportages, sorties de produit et éditoriaux sans développeur.</p>
@@ -172,11 +170,17 @@
         </div>
       </article>
 
-      <article class="chapter" id="chapitre-02" data-chapter>
+      <article class="chapter" id="chapitre-02" data-chapter style="--i: 1">
         <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5"><span class="chapter__num">02</span><span class="chapter__title">Un parcours pensé pour l'usage</span></h2>
+          <h2 class="chapter__heading t-h5">
+            <button type="button" class="chapter__btn" id="chapter-btn-02" data-chapter-btn aria-controls="chapter-panel-02" aria-expanded="true">
+              <span class="chapter__num">02</span>
+              <span class="chapter__title">Un parcours pensé pour l'usage</span>
+              <span class="chapter__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
         </div>
-        <div class="chapter__content">
+        <div class="chapter__content" id="chapter-panel-02" role="region" aria-labelledby="chapter-btn-02">
           <div class="chapter__text">
             <p class="t-body-1">Chaque parcours a été raccourci : trois étapes pour commander, une fiche produit lisible d'un seul écran, des filtres clairs sur mobile comme sur ordinateur.</p>
             <p class="t-body-1">Les tests d'utilisabilité ont guidé les choix d'interface. La navigation reste sobre et prévisible, sans carrousel automatique ni fenêtre surgissante.</p>
@@ -188,11 +192,17 @@
         </div>
       </article>
 
-      <article class="chapter" id="chapitre-03" data-chapter>
+      <article class="chapter" id="chapitre-03" data-chapter style="--i: 2">
         <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5"><span class="chapter__num">03</span><span class="chapter__title">Repenser le rythme des sorties</span></h2>
+          <h2 class="chapter__heading t-h5">
+            <button type="button" class="chapter__btn" id="chapter-btn-03" data-chapter-btn aria-controls="chapter-panel-03" aria-expanded="true">
+              <span class="chapter__num">03</span>
+              <span class="chapter__title">Repenser le rythme des sorties</span>
+              <span class="chapter__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
         </div>
-        <div class="chapter__content">
+        <div class="chapter__content" id="chapter-panel-03" role="region" aria-labelledby="chapter-btn-03">
           <div class="chapter__text">
             <p class="t-body-1">Chaque série limitée a un compteur et un accès anticipé pour les membres. Les annonces se préparent comme des éditos : visuels grands formats, texte court, date unique.</p>
             <p class="t-body-1">Les files d'attente sont visuelles et calmes : la page reste lisible même quand la demande est forte.</p>
@@ -204,11 +214,17 @@
         </div>
       </article>
 
-      <article class="chapter" id="chapitre-04" data-chapter>
+      <article class="chapter" id="chapitre-04" data-chapter style="--i: 3">
         <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5"><span class="chapter__num">04</span><span class="chapter__title">Des espaces dédiés à la culture et au commerce</span></h2>
+          <h2 class="chapter__heading t-h5">
+            <button type="button" class="chapter__btn" id="chapter-btn-04" data-chapter-btn aria-controls="chapter-panel-04" aria-expanded="true">
+              <span class="chapter__num">04</span>
+              <span class="chapter__title">Des espaces dédiés à la culture et au commerce</span>
+              <span class="chapter__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
         </div>
-        <div class="chapter__content">
+        <div class="chapter__content" id="chapter-panel-04" role="region" aria-labelledby="chapter-btn-04">
           <div class="chapter__text">
             <p class="t-body-1">Le journal de la marque, les rendez-vous en boutique et le catalogue vivent côte à côte sans jamais se mélanger. Chaque espace a son propre rythme typographique.</p>
             <p class="t-body-1">Les fiches produit sont sobres : une photo, une matière, une coupe, un prix. Rien d'autre.</p>
@@ -220,11 +236,17 @@
         </div>
       </article>
 
-      <article class="chapter" id="chapitre-05" data-chapter>
+      <article class="chapter" id="chapitre-05" data-chapter style="--i: 4">
         <div class="chapter__bar">
-          <h2 class="chapter__heading t-h5"><span class="chapter__num">05</span><span class="chapter__title">Grandir sans perdre son identité</span></h2>
+          <h2 class="chapter__heading t-h5">
+            <button type="button" class="chapter__btn" id="chapter-btn-05" data-chapter-btn aria-controls="chapter-panel-05" aria-expanded="true">
+              <span class="chapter__num">05</span>
+              <span class="chapter__title">Grandir sans perdre son identité</span>
+              <span class="chapter__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
         </div>
-        <div class="chapter__content">
+        <div class="chapter__content" id="chapter-panel-05" role="region" aria-labelledby="chapter-btn-05">
           <div class="chapter__text">
             <p class="t-body-1">Le site a été conçu pour accueillir de nouveaux pays, de nouvelles langues et davantage de produits sans refonte. Les composants et les tokens sont documentés pour les équipes internes.</p>
             <p class="t-body-1">La performance et l'accessibilité servent de garde-fous à chaque évolution : chaque ajout est mesuré avant sa mise en ligne.</p>
@@ -276,69 +298,11 @@
       </div>
     </section>
 
-    <!-- Galerie -->
-    <section class="gallery" id="galerie" aria-label="Galerie d'images">
-      <header class="gallery__head" data-reveal>
-        <h2 class="t-h2">Galerie</h2>
-        <p class="t-body-2">Six images libres de droits. Ouvre une image pour la voir en grand. Utilise les flèches du clavier pour passer d'une image à l'autre et Échap pour fermer.</p>
-      </header>
-      <div class="gallery__grid">
-        <figure class="gallery__fig" data-reveal>
-          <button type="button" class="gallery__item" data-lightbox
-                  data-src="assets/38295124.webp" data-w="1200" data-h="800"
-                  data-caption="Randonneurs gravissant un sentier de montagne au coucher du soleil en Norvège">
-            <img src="assets/38295124.webp" width="1200" height="800" loading="lazy" alt="Randonneurs gravissant un sentier de montagne au coucher du soleil en Norvège">
-          </button>
-          <figcaption class="t-body-2">Randonnée au coucher du soleil, Norvège</figcaption>
-        </figure>
-        <figure class="gallery__fig" data-reveal>
-          <button type="button" class="gallery__item" data-lightbox
-                  data-src="assets/4452606.webp" data-w="800" data-h="1200"
-                  data-caption="Artisan du cuir travaillant à son établi dans un atelier ensoleillé">
-            <img src="assets/4452606.webp" width="800" height="1200" loading="lazy" alt="Artisan du cuir travaillant à son établi dans un atelier ensoleillé">
-          </button>
-          <figcaption class="t-body-2">Atelier de maroquinerie</figcaption>
-        </figure>
-        <figure class="gallery__fig" data-reveal>
-          <button type="button" class="gallery__item" data-lightbox
-                  data-src="assets/29942124.webp" data-w="1200" data-h="674"
-                  data-caption="Atelier industriel avec machines et articles en cuir">
-            <img src="assets/29942124.webp" width="1200" height="674" loading="lazy" alt="Atelier industriel avec machines et articles en cuir">
-          </button>
-          <figcaption class="t-body-2">Atelier et machines</figcaption>
-        </figure>
-        <figure class="gallery__fig" data-reveal>
-          <button type="button" class="gallery__item" data-lightbox
-                  data-src="assets/20200174.webp" data-w="1200" data-h="900"
-                  data-caption="Randonneurs sur un sentier de montagne par temps clair">
-            <img src="assets/20200174.webp" width="1200" height="900" loading="lazy" alt="Randonneurs sur un sentier de montagne par temps clair">
-          </button>
-          <figcaption class="t-body-2">Sur le sentier</figcaption>
-        </figure>
-        <figure class="gallery__fig" data-reveal>
-          <button type="button" class="gallery__item" data-lightbox
-                  data-src="assets/37121896.webp" data-w="1200" data-h="904"
-                  data-caption="Groupe de randonneurs au-dessus des nuages sur un sentier de montagne">
-            <img src="assets/37121896.webp" width="1200" height="904" loading="lazy" alt="Groupe de randonneurs au-dessus des nuages sur un sentier de montagne">
-          </button>
-          <figcaption class="t-body-2">Au-dessus des nuages</figcaption>
-        </figure>
-        <figure class="gallery__fig" data-reveal>
-          <button type="button" class="gallery__item" data-lightbox
-                  data-src="assets/33135788.webp" data-w="900" data-h="1200"
-                  data-caption="Artisan souriant au travail dans un atelier chaleureux">
-            <img src="assets/33135788.webp" width="900" height="1200" loading="lazy" alt="Artisan souriant au travail dans un atelier chaleureux">
-          </button>
-          <figcaption class="t-body-2">Savoir-faire d'atelier</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- Autres projets -->
     <section class="related" id="projets" aria-label="Autres projets">
       <header class="related__head" data-reveal>
         <h2 class="t-h2">Autres projets</h2>
-        <a class="nav-link" href="#galerie"><span class="crochet" aria-hidden="true">[</span><span class="nav-link__label">Tout voir</span><span class="crochet" aria-hidden="true">]</span></a>
+        <a class="nav-link" href="#travaux"><span class="crochet" aria-hidden="true">[</span><span class="nav-link__label">Tout voir</span><span class="crochet" aria-hidden="true">]</span></a>
       </header>
       <div class="related__grid">
         <article class="card" data-reveal>
@@ -376,7 +340,6 @@
         <li><a class="link-arrow" href="#travaux"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Travaux</span></a></li>
         <li><a class="link-arrow" href="#studio"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Studio</span></a></li>
         <li><a class="link-arrow" href="#methodes"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Méthodes</span></a></li>
-        <li><a class="link-arrow" href="#galerie"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Galerie</span></a></li>
         <li><a class="link-arrow" href="#contact"><span class="crochet">[</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.5 2.5 13 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="crochet">]</span><span class="link-arrow__label">Contact</span></a></li>
       </ul>
       <div class="site-footer__legal">
@@ -401,20 +364,6 @@
       <button type="button" class="btn btn--outline btn--block" id="manageConsent">Gérer les cookies</button>
     </div>
   </aside>
-
-  <!-- Lightbox clavier -->
-  <dialog class="lightbox" id="lightbox" aria-label="Galerie d'images agrandies">
-    <div class="lightbox__inner">
-      <img class="lightbox__img" id="lightboxImg" alt="" width="1200" height="800">
-      <p class="lightbox__caption" id="lightboxCaption"></p>
-      <div class="lightbox__bar">
-        <button type="button" class="btn btn--outline" id="lightboxPrev">← Précédente</button>
-        <span class="lightbox__count text-btn" id="lightboxCount" aria-live="polite">1 / 6</span>
-        <button type="button" class="btn btn--outline" id="lightboxNext">Suivante →</button>
-        <button type="button" class="btn btn--outline" id="lightboxClose">Fermer ×</button>
-      </div>
-    </div>
-  </dialog>
 
   <!-- Curseur contextuel -->
   <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label"></span></div>

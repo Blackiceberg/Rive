@@ -31,6 +31,7 @@
     }
     lastY = y;
     updateSpy();
+    updateChapterActive();
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -78,21 +79,74 @@
   /* Repli de sécurité : tout devient visible après 1,5 s, même sans défilement. */
   window.setTimeout(showNow, 1500);
 
-  /* --- Chapitres : barre active selon le contenu visible --- */
-  const chapters = document.querySelectorAll('[data-chapter]');
-  if ('IntersectionObserver' in window) {
-    const chIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          chapters.forEach(function (c) { c.classList.remove('is-active'); });
-          entry.target.classList.add('is-active');
-        }
-      });
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    chapters.forEach(function (c) { chIo.observe(c); });
-  } else if (chapters[0]) {
-    chapters[0].classList.add('is-active');
+  /* --- Chapitres : titres cliquables (sticky sur bureau) / accordéon (mobile) --- */
+  const chapterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-chapter-btn]'));
+  const desktopChapters = window.matchMedia('(min-width: 1024px)');
+
+  function chapterPanel(btn) {
+    return document.getElementById(btn.getAttribute('aria-controls'));
   }
+  function setChapterOpen(btn, open) {
+    btn.setAttribute('aria-expanded', String(open));
+    const panel = chapterPanel(btn);
+    if (panel) panel.hidden = !open;
+    const article = btn.closest('[data-chapter]');
+    if (article) article.classList.toggle('is-open', open);
+  }
+  function chapterBarHeight() {
+    return chapterBtns[0] ? chapterBtns[0].offsetHeight : 36;
+  }
+  function updateChapterActive(forceIndex) {
+    if (!chapterBtns.length) return;
+    let activeIndex = 0;
+    if (desktopChapters.matches && typeof forceIndex !== 'number') {
+      /* Sur bureau : le chapitre dont le contenu a dépassé la pile de titres. */
+      const line = headerOffset() + chapterBarHeight() * chapterBtns.length + 48;
+      chapterBtns.forEach(function (btn, i) {
+        const panel = chapterPanel(btn);
+        if (panel && panel.getBoundingClientRect().top <= line) activeIndex = i;
+      });
+    } else if (!desktopChapters.matches) {
+      chapterBtns.forEach(function (btn, i) {
+        if (btn.getAttribute('aria-expanded') === 'true') activeIndex = i;
+      });
+    } else {
+      activeIndex = forceIndex;
+    }
+    chapterBtns.forEach(function (btn, i) {
+      const active = i === activeIndex;
+      btn.classList.toggle('is-active', active);
+      if (active) btn.setAttribute('aria-current', 'true'); else btn.removeAttribute('aria-current');
+    });
+  }
+  function syncChapters() {
+    chapterBtns.forEach(function (btn, i) {
+      setChapterOpen(btn, desktopChapters.matches || i === 0);
+    });
+    updateChapterActive(desktopChapters.matches ? 0 : undefined);
+  }
+  chapterBtns.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (desktopChapters.matches) {
+        const panel = chapterPanel(btn);
+        if (panel) {
+          panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+        updateChapterActive(i);
+      } else {
+        const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+        chapterBtns.forEach(function (b) { setChapterOpen(b, false); });
+        if (!wasOpen) setChapterOpen(btn, true);
+        updateChapterActive();
+      }
+    });
+  });
+  if (desktopChapters.addEventListener) {
+    desktopChapters.addEventListener('change', syncChapters);
+  } else if (desktopChapters.addListener) {
+    desktopChapters.addListener(syncChapters);
+  }
+  syncChapters();
 
   /* --- Sous-menu Travaux --- */
   const submenu = document.getElementById('workSubmenu');
@@ -255,63 +309,6 @@
     window.requestAnimationFrame(cursorLoop);
   }
   if (!reduceMotion) { cursorLoop(); }
-
-  /* --- Lightbox clavier --- */
-  const lightbox = document.getElementById('lightbox');
-  const galleryBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
-  if (lightbox && typeof lightbox.showModal === 'function' && galleryBtns.length) {
-    const lbImg = document.getElementById('lightboxImg');
-    const lbCaption = document.getElementById('lightboxCaption');
-    const lbCount = document.getElementById('lightboxCount');
-    const lbPrev = document.getElementById('lightboxPrev');
-    const lbNext = document.getElementById('lightboxNext');
-    const lbClose = document.getElementById('lightboxClose');
-    let lbIndex = 0;
-    let lastTrigger = null;
-
-    function renderLightbox() {
-      const btn = galleryBtns[lbIndex];
-      lbImg.src = btn.getAttribute('data-src');
-      lbImg.alt = btn.querySelector('img') ? btn.querySelector('img').alt : '';
-      lbImg.width = Number(btn.getAttribute('data-w')) || 1200;
-      lbImg.height = Number(btn.getAttribute('data-h')) || 800;
-      lbCaption.textContent = btn.getAttribute('data-caption') || '';
-      lbCount.textContent = (lbIndex + 1) + ' / ' + galleryBtns.length;
-    }
-    function openLightbox(i) {
-      lbIndex = (i + galleryBtns.length) % galleryBtns.length;
-      renderLightbox();
-      if (!lightbox.open) lightbox.showModal();
-      html.style.overflow = 'hidden';
-    }
-    function stepLightbox(dir) {
-      lbIndex = (lbIndex + dir + galleryBtns.length) % galleryBtns.length;
-      renderLightbox();
-    }
-    function closeLightbox() {
-      if (lightbox.open) lightbox.close();
-    }
-    galleryBtns.forEach(function (btn, i) {
-      btn.addEventListener('click', function () {
-        lastTrigger = btn;
-        openLightbox(i);
-      });
-    });
-    lbPrev.addEventListener('click', function () { stepLightbox(-1); });
-    lbNext.addEventListener('click', function () { stepLightbox(1); });
-    lbClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-    lightbox.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
-    });
-    lightbox.addEventListener('close', function () {
-      html.style.overflow = '';
-      if (lastTrigger) lastTrigger.focus();
-    });
-  }
 
   /* --- Panneau cookies --- */
   const consent = document.getElementById('consent');

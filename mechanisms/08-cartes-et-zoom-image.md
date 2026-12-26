@@ -9,4 +9,4 @@
 - **Courbe** : `cubic-bezier(0.32, 0.94, 0.6, 1)`.
 - **Éléments concernés** : `.work-grid-preview`, `.work-grid-preview__info`, `.fragment-image img`, `[data-cursor]`, `.fragment-video-modal__close`, `.ui-modal__inner`.
 - **Détail** : les images de galerie se révèlent par masque (`.fragment-mask-animate`). La modale utilise `clip-path: inset(0)` à l'ouverture et `inset(100% 0 0)` à la fermeture.
-- **Où le voir** : section « Autres projets » et galerie de la page reconstruite.
+- **Où le voir** : section « Autres projets » (survol des cartes) et masques d'image des chapitres de la page reconstruite. La galerie et la modale d'image ont été retirées de la page reconstruite à la demande (voir fiche 06 pour la navigation des chapitres).
